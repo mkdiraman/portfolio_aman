@@ -93,7 +93,7 @@ body {
       @apply size-14 3xl:size-20 cursor-pointer;
 
       img {
-        @apply object-cover object-center;
+        @apply size-full object-cover object-center;
       }
     }
   }
