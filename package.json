@@ -13,11 +13,13 @@
     "@gsap/react": "^2.1.2",
     "@tailwindcss/vite": "^4.3.0",
     "dayjs": "^1.11.21",
+    "immer": "^11.1.8",
     "lucide-react": "^1.17.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-tooltip": "^6.0.5",
-    "tailwindcss": "^4.3.0"
+    "tailwindcss": "^4.3.0",
+    "zustand": "^5.0.14"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
