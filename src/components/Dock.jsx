@@ -61,6 +61,11 @@ const Dock = () => {
     if (!app.canOpen) return;
 
     const window = windows[app.id];
+    if (!window) {
+      console.error("Window not found");
+      return;
+    }
+
     if (window.open) {
       closeWindow(app.id);
     } else {
