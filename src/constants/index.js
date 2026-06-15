@@ -105,9 +105,7 @@ const techStack = [
   },
   {
     category: "Cloud",
-    items: [
-      "AWS: S3, EC2, Cognito, Lambda, CloudFront, IAM, DDB, Route53, EBS",
-    ],
+    items: ["AWS", " S3", " EC2", "CloudFront", "Cognito", "DDB"],
   },
   {
     category: "Styling",
@@ -115,16 +113,13 @@ const techStack = [
   },
   {
     category: "Backend",
-    items: ["Node.js", "Express", "NestJS", "ASP .Net"],
+    items: ["Node.js", "Express", "NestJS", "ASP.Net"],
   },
   {
     category: "Database",
     items: ["MongoDB", "PostgreSQL", "MySQL", "SQLite"],
   },
-  {
-    category: "Dev Tools",
-    items: ["Git", "GitHub", "Docker", "Antigravity", "Framer", "Figma"],
-  },
+  
   {
     category: "Mobile",
     items: ["React Native", "Swift", "Flutter"],
