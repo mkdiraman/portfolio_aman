@@ -13,14 +13,14 @@ const useWindowStore = create(
         if (!currentWindow) return;
 
         // If already open, bring to front
-        if (currentWindow.open) {
+        if (currentWindow.isOpen) {
           currentWindow.zIndex = state.nextZIndex;
           state.nextZIndex += 1;
           return;
         }
 
         // Open window
-        currentWindow.open = true;
+        currentWindow.isOpen = true;
         currentWindow.zIndex = state.nextZIndex;
         currentWindow.data = data;
         state.nextZIndex += 1;
@@ -31,8 +31,8 @@ const useWindowStore = create(
         const currentWindow = state.windows[windowKey];
         if (!currentWindow) return;
 
-        if (currentWindow.open) {
-          currentWindow.open = false;
+        if (currentWindow.isOpen) {
+          currentWindow.isOpen = false;
           currentWindow.zIndex = INITIAL_Z_INDEX;
           currentWindow.data = null;
         }
@@ -42,7 +42,7 @@ const useWindowStore = create(
         const currentWindow = state.windows[windowKey];
         if (!currentWindow) return;
 
-        if (currentWindow.open && currentWindow.zIndex !== state.nextZIndex) {
+        if (currentWindow.isOpen && currentWindow.zIndex !== state.nextZIndex) {
           currentWindow.zIndex = state.nextZIndex++;
         }
       }),

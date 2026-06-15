@@ -66,13 +66,11 @@ const Dock = () => {
       return;
     }
 
-    if (window.open) {
+    if (window.isOpen) {
       closeWindow(app.id);
     } else {
       openWindow(app.id);
     }
-
-    console.log(windows);
   };
 
   return (
