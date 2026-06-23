@@ -350,28 +350,22 @@ body {
     }
   }
 
-  #txtfile {
-    @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-
-    h2 {
-      @apply font-bold text-sm text-center w-full;
-    }
-  }
-
-  #imgfile {
+  #fileviewer {
     @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
-    #window-header {
-      p {
-        @apply font-bold text-[#5f6266];
+    .preview {
+      @apply p-3 bg-gray-100 flex items-center justify-center;
+
+      img {
+        @apply max-w-full max-h-[68vh] object-contain object-center rounded-lg shadow-md;
       }
     }
 
-    .preview {
-      @apply p-2 bg-gray-200 max-h-[70vh];
+    .text-content {
+      @apply p-6 space-y-3 max-h-[70vh] overflow-y-auto;
 
-      img {
-        @apply w-full h-fit object-contain object-center;
+      p {
+        @apply text-sm text-gray-700 leading-relaxed;
       }
     }
   }
