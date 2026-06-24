@@ -1,7 +1,7 @@
 import Navbar from "#components/Navbar";
 import Welcome from "#components/Welcome";
 import Dock from "#components/Dock";
-import { Terminal, Resume, Finder, FileViewer } from "#windows";
+import { Terminal, Resume, Finder, FileViewer, Gallery } from "#windows";
 import { Draggable } from "gsap/Draggable";
 import { gsap } from "gsap";
 
@@ -17,6 +17,7 @@ const App = () => {
       <Resume />
       <Finder />
       <FileViewer />
+      <Gallery />
     </>
   );
 };
