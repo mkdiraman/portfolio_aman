@@ -1,11 +1,31 @@
 import { useRef, useState, useEffect } from "react";
+import { flushSync } from "react-dom";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import clsx from "clsx";
 import WindowWrapper from "#hoc/WindowWrapper";
 import WindowControls from "#components/WindowControls";
 import { GALLERY_CONFIG } from "#constants";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+
+// Keep in sync with .gallery-slide / .gallery-track in index.css
+const SLIDE_W = 160;
+const SLIDE_GAP = 64;
+const STRIDE = SLIDE_W + SLIDE_GAP; // distance between two slide centers
+
+const K = 3; // slots rendered on each side of center → 7 total
+const SLOTS = Array.from({ length: 2 * K + 1 }, (_, i) => i - K); // [-3..3]
+const CENTER_SCALE = 1.6; // center is 60% bigger than its neighbors
+const PARALLAX = 24; // px the image layer shifts per slot — internal parallax
+const MAX_PARALLAX = 24; // clamp (image wrapper has ~24px of slack each side)
+const DUR = 0.8; // navigation tween length
+const EASE = "power2.inOut"; // smooth, no snappy fast-start
+
+// Rest state of a slot at a given role/offset from center
+const restScale = (o) => (o === 0 ? CENTER_SCALE : 1);
+const restOpacity = (o) => (Math.abs(o) <= 1 ? 1 : Math.abs(o) === 2 ? 0.4 : 0);
+const restZ = (o) => (o === 0 ? 3 : Math.abs(o) === 1 ? 2 : 1);
+// Image layer slides opposite to the card's side → the crop pans as cards move.
+const restImgX = (o) => Math.max(-MAX_PARALLAX, Math.min(MAX_PARALLAX, -o * PARALLAX));
 
 const Gallery = () => {
   const [view, setView] = useState("categories");
@@ -18,22 +38,24 @@ const Gallery = () => {
   const bgBRef = useRef(null);
   const activeBgLayer = useRef("A");
 
-  const featuredCardRef = useRef(null);
-  const previewsRef = useRef(null);
-  const infoRef = useRef(null);     // whole bottom bar — entrance animation
-  const infoTextRef = useRef(null); // text only — per-navigate swap animation
-  const navDirRef = useRef(0);
+  const trackRef = useRef(null);
+  const slotRefs = useRef([]);
+  const imgRefs = useRef([]);
+  const navRef = useRef(null);
+
+  const activeIndexRef = useRef(0); // mirrors activeIndex for chained steps
+  const queueRef = useRef(0); // pending steps from fast clicks
   const isAnimating = useRef(false);
+  const timerRef = useRef(null); // holds the delayedCall so it can be killed on unmount
+
+  useEffect(() => () => { timerRef.current?.kill(); }, []);
 
   const { categories } = GALLERY_CONFIG;
   const images = activeCategory?.images ?? [];
   const n = images.length;
   const wrap = (i) => ((i % n) + n) % n;
 
-  const currImg = images[activeIndex];
-  const nextImg = n > 1 ? images[wrap(activeIndex + 1)] : null;
-  const nextNextImg = n > 2 ? images[wrap(activeIndex + 2)] : null;
-
+  /* ── Ambient blurred background (crossfades to the centered image) ── */
   const initBg = (url) => {
     const a = bgARef.current;
     const b = bgBRef.current;
@@ -47,20 +69,72 @@ const Gallery = () => {
   };
 
   const crossfadeBg = (url) => {
+    if (!url) return;
     const [inRef, outRef] =
       activeBgLayer.current === "A" ? [bgBRef, bgARef] : [bgARef, bgBRef];
     inRef.current.style.backgroundImage = `url(${url})`;
     gsap.set(inRef.current, { opacity: 0, zIndex: 2 });
     gsap.set(outRef.current, { zIndex: 1 });
-    gsap.to(inRef.current, { opacity: 1, duration: 0.7, ease: "power2.out" });
-    gsap.to(outRef.current, { opacity: 0, duration: 0.55, delay: 0.08, ease: "power2.in" });
+    gsap.to(inRef.current, { opacity: 1, duration: 0.7, ease: "power2.out", overwrite: "auto" });
+    gsap.to(outRef.current, { opacity: 0, duration: 0.55, delay: 0.08, ease: "power2.in", overwrite: "auto" });
     activeBgLayer.current = activeBgLayer.current === "A" ? "B" : "A";
   };
 
+  // Snap every slot to its resting size/parallax/position (after a step completes)
+  const restSlots = () => {
+    if (!trackRef.current) return; // guard: component may have unmounted before the timer fired
+    gsap.set(trackRef.current, { x: 0 });
+    slotRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const o = i - K;
+      gsap.set(el, { scale: restScale(o), opacity: restOpacity(o), zIndex: restZ(o) });
+      if (imgRefs.current[i]) gsap.set(imgRefs.current[i], { x: restImgX(o) });
+    });
+  };
+
+  /* ── Step to next/prev image (infinite). The track slides one stride while
+        each card grows/shrinks and its image layer pans (parallax) toward the
+        rest state of its new role; on completion we re-key the content
+        (flushSync) and reset transforms in the same frame, so the loop is
+        seamless. Fast clicks queue up instead of being dropped. ── */
+  const go = (dir) => {
+    if (n < 2) return;
+    if (isAnimating.current) {
+      queueRef.current = Math.max(-n, Math.min(n, queueRef.current + dir));
+      return;
+    }
+    isAnimating.current = true;
+    const newActive = wrap(activeIndexRef.current + dir);
+    crossfadeBg(images[newActive]?.url);
+
+    gsap.to(trackRef.current, { x: -dir * STRIDE, duration: DUR, ease: EASE });
+    slotRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const role = i - K - dir; // where this slot is heading
+      gsap.set(el, { zIndex: restZ(role) });
+      gsap.to(el, { scale: restScale(role), opacity: restOpacity(role), duration: DUR, ease: EASE });
+      if (imgRefs.current[i]) gsap.to(imgRefs.current[i], { x: restImgX(role), duration: DUR, ease: EASE });
+    });
+
+    timerRef.current = gsap.delayedCall(DUR, () => {
+      activeIndexRef.current = newActive;
+      flushSync(() => setActiveIndex(newActive));
+      restSlots();
+      isAnimating.current = false;
+      if (queueRef.current !== 0) {
+        const nextDir = queueRef.current > 0 ? 1 : -1;
+        queueRef.current -= nextDir;
+        go(nextDir);
+      }
+    });
+  };
+
+  /* ── View transitions ── */
   const openCategory = (cat) => {
     setActiveCategory(cat);
     setActiveIndex(0);
-    navDirRef.current = 0;
+    activeIndexRef.current = 0;
+    queueRef.current = 0;
     gsap.to(categoriesRef.current, {
       opacity: 0, scale: 0.97, duration: 0.32, ease: "power2.in",
       onComplete: () => setView("carousel"),
@@ -74,88 +148,31 @@ const Gallery = () => {
       opacity: 0, scale: 0.97, duration: 0.35, ease: "power2.in",
       onComplete: () => {
         isAnimating.current = false;
+        queueRef.current = 0;
         setView("categories");
         setActiveCategory(null);
         setActiveIndex(0);
-        navDirRef.current = 0;
+        activeIndexRef.current = 0;
       },
     });
   };
 
-  const navigate = (dir) => {
-    if (isAnimating.current || n < 2) return;
-    isAnimating.current = true;
-    navDirRef.current = dir;
-
-    const newIndex = wrap(activeIndex + dir);
-    const xOut = dir > 0 ? -55 : 55;
-
-    crossfadeBg(images[newIndex].url);
-
-    gsap.to(featuredCardRef.current, {
-      x: xOut, opacity: 0, duration: 0.2, ease: "power4.in",
-    });
-    gsap.to(previewsRef.current, {
-      x: xOut * 0.5, opacity: 0, duration: 0.18, ease: "power4.in", delay: 0.03,
-      onComplete: () => setActiveIndex(newIndex),
-    });
-    gsap.to(infoTextRef.current, {
-      y: dir > 0 ? -10 : 10, opacity: 0, duration: 0.15, ease: "power3.in",
-    });
-  };
-
-  // Slide cards + info back in after index updates
-  useEffect(() => {
-    if (view !== "carousel" || !isAnimating.current) return;
-    if (!featuredCardRef.current || !previewsRef.current) return;
-
-    const xFrom = navDirRef.current > 0 ? 150 : -150;
-
-    gsap.fromTo(
-      featuredCardRef.current,
-      { x: xFrom, opacity: 0, scale: 0.96 },
-      { x: 0, opacity: 1, scale: 1, duration: 0.9, ease: "expo.out",
-        onComplete: () => { isAnimating.current = false; } },
-    );
-    gsap.fromTo(
-      previewsRef.current,
-      { x: xFrom * 0.5, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.8, ease: "expo.out", delay: 0.05 },
-    );
-    gsap.fromTo(
-      infoTextRef.current,
-      { y: navDirRef.current > 0 ? 12 : -12, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", delay: 0.1 },
-    );
-  }, [activeIndex]);
-
-  // Carousel entrance
+  /* ── Carousel entrance ── */
   useGSAP(() => {
     if (view !== "carousel" || !carouselRef.current) return;
 
+    restSlots();
+    initBg(images[activeIndexRef.current]?.url);
+
     gsap.set(carouselRef.current, { opacity: 0 });
     gsap.to(carouselRef.current, { opacity: 1, duration: 0.4, ease: "power2.out" });
-
-    initBg(currImg?.url);
-
-    gsap.fromTo(
-      infoRef.current,
-      { y: 28, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.65, delay: 0.14, ease: "expo.out" },
-    );
-    gsap.fromTo(
-      featuredCardRef.current,
-      { scale: 0.9, opacity: 0, x: 40 },
-      { scale: 1, opacity: 1, x: 0, duration: 0.85, delay: 0.18, ease: "expo.out" },
-    );
-    gsap.fromTo(
-      previewsRef.current,
-      { x: 30, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.75, delay: 0.28, ease: "expo.out" },
-    );
+    gsap.from(slotRefs.current.filter(Boolean), {
+      y: 44, opacity: 0, duration: 0.7, stagger: 0.05, ease: "expo.out", delay: 0.06,
+    });
+    gsap.from(navRef.current, { y: 20, opacity: 0, duration: 0.5, delay: 0.26, ease: "expo.out" });
   }, [view]);
 
-  // Categories entrance
+  /* ── Categories entrance ── */
   useGSAP(() => {
     if (view !== "categories" || !categoriesRef.current) return;
     gsap.set(categoriesRef.current, { opacity: 1, scale: 1 });
@@ -198,58 +215,47 @@ const Gallery = () => {
           {/* Blurred ambient background layers */}
           <div ref={bgARef} className="gallery-bg" />
           <div ref={bgBRef} className="gallery-bg" />
-          {/* Bottom-heavy vignette keeps text readable */}
-          <div className="gallery-bg-gradient absolute inset-0 z-3 pointer-events-none" />
+          <div className="gallery-bg-gradient absolute inset-0 z-[3] pointer-events-none" />
 
-          {/* Window controls strip */}
-          <div className="absolute top-0 inset-x-0 z-10 flex items-center px-4 h-11 bg-black/25 backdrop-blur-xl border-b border-white/[0.06]">
+          {/* Top strip — controls left, category centered, back right */}
+          <div className="absolute top-0 inset-x-0 z-10 flex items-center justify-between px-4 h-11 bg-black/25 backdrop-blur-xl border-b border-white/[0.06]">
             <WindowControls target="gallery" />
+            <button className="gallery-back-btn" onClick={backToCategories}>
+              Albums
+            </button>
+          </div>
+          <span className="absolute top-0 inset-x-0 h-11 flex items-center justify-center z-10 pointer-events-none text-[12px] font-semibold tracking-wide text-white/70">
+            {activeCategory.name}
+          </span>
+
+          {/* Coverflow stage */}
+          <div className="absolute inset-x-0 top-11 bottom-16 z-[4] overflow-hidden flex items-center justify-center">
+            <div ref={trackRef} className="gallery-track">
+              {SLOTS.map((offset, i) => {
+                const img = images[wrap(activeIndex + offset)];
+                return (
+                  <div key={offset} ref={(el) => (slotRefs.current[i] = el)} className="gallery-slide">
+                    <div ref={(el) => (imgRefs.current[i] = el)} className="gallery-slide-img">
+                      <img src={img.url} alt={img.title} draggable={false} />
+                    </div>
+                    <div className="gallery-slide-info">
+                      <h4>{img.title}</h4>
+                      <p>{img.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Image stage — sits between the top bar and the bottom info bar */}
-          <div className="absolute inset-x-0 top-11 bottom-[120px] z-3 flex items-center px-7 gap-4">
-            <div ref={featuredCardRef} className="gallery-featured-card">
-              <img src={currImg?.url} alt={currImg?.title} draggable={false} />
-            </div>
-            <div ref={previewsRef} className="flex gap-3 shrink-0">
-              {nextImg && (
-                <div className="gallery-preview-card">
-                  <img src={nextImg.url} alt={nextImg.title} draggable={false} />
-                </div>
-              )}
-              {nextNextImg && (
-                <div className={clsx("gallery-preview-card", "opacity-50")}>
-                  <img src={nextNextImg.url} alt={nextNextImg.title} draggable={false} />
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Bottom bar — info left, nav right */}
-          <div
-            ref={infoRef}
-            className="absolute bottom-0 inset-x-0 z-10 h-[120px] flex items-center justify-between px-8"
-          >
-            <div ref={infoTextRef} className="text-white select-none">
-              <p className="text-[10px] font-semibold tracking-[0.2em] text-white/40 mb-1.5">
-                {activeCategory.name.toUpperCase()}
-              </p>
-              <h2 className="text-[24px] font-bold tracking-tight leading-none mb-3">
-                {currImg?.title}
-              </h2>
-              <button className="gallery-back-btn" onClick={backToCategories}>
-                ← Albums
-              </button>
-            </div>
-
-            <div className="flex gap-2">
-              <button className="gallery-nav-btn" onClick={() => navigate(-1)} aria-label="Previous">
-                <ChevronLeft size={16} />
-              </button>
-              <button className="gallery-nav-btn" onClick={() => navigate(1)} aria-label="Next">
-                <ChevronRight size={16} />
-              </button>
-            </div>
+          {/* Centered bottom navigation */}
+          <div ref={navRef} className="absolute bottom-0 inset-x-0 z-10 h-16 flex items-center justify-center gap-3">
+            <button className="gallery-nav-btn" onClick={() => go(-1)} aria-label="Previous">
+              <ChevronLeft size={16} />
+            </button>
+            <button className="gallery-nav-btn" onClick={() => go(1)} aria-label="Next">
+              <ChevronRight size={16} />
+            </button>
           </div>
         </div>
       )}
