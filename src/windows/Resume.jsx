@@ -24,7 +24,7 @@ const Resume = () => {
         <WindowControls target="resume" />
         <h2>Resume.pdf</h2>
         <a
-          href="files/AmandeepSingh_Resume.pdf"
+          href="/files/AmandeepSingh_Resume_.pdf"
           download
           className="cursor-pointer"
           title="AmandeepSingh_Resume.pdf"
@@ -34,7 +34,7 @@ const Resume = () => {
       </div>
       <div className="overflow-y-auto max-h-[75vh] bg-neutral-100 p-4 flex flex-col items-center gap-4">
         <Document
-          file="/files/AmandeepSingh_Resume.pdf"
+          file="/files/AmandeepSingh_Resume_.pdf"
           onLoadSuccess={onDocumentLoadSuccess}
           className="flex flex-col gap-4"
         >
