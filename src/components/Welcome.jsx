@@ -128,10 +128,10 @@ const Welcome = () => {
 
   return (
     <section id="welcome">
-      <h1 ref={titleRef} className="filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+      <h1 ref={titleRef} className="filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)]">
         {renderText(
           "Aman",
-          "text-9xl italic font-georama bg-clip-text text-transparent bg-gradient-to-b from-white/90 via-white/40 to-white/10 [-webkit-text-stroke:1.5px_rgba(255,255,255,0.5)] antialiased select-none inline-block px-[0.08em] -mx-[0.08em]",
+          "text-9xl italic font-georama bg-clip-text text-transparent bg-gradient-to-b from-stone-900 via-stone-700 to-stone-400 [-webkit-text-stroke:0.5px_rgba(0,0,0,0.15)] antialiased select-none inline-block px-[0.08em] -mx-[0.08em]",
         )}
       </h1>
       <p ref={subTitleRef}>
