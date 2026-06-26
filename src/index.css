@@ -381,17 +381,34 @@ body {
     @apply absolute top-16 left-[12%] rounded-xl overflow-hidden shadow-2xl;
     width: 900px;
 
-    /* Category cards — hover needs CSS for compound transform + shadow */
+    /* Category cards */
     .gallery-cat-card {
-      @apply relative w-60 h-[300px] rounded-[18px] cursor-pointer overflow-hidden bg-cover bg-center;
+      @apply relative w-60 h-[300px] rounded-[18px] cursor-pointer overflow-hidden;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
       transition: transform 0.28s ease, box-shadow 0.28s ease;
 
       &:hover {
-        transform: translateY(-5px) scale(1.02);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        transform: translateY(-6px) scale(1.025);
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
       }
     }
+
+    /* Ken Burns animated cover photo layer */
+    .gallery-cat-bg {
+      @apply absolute inset-0 bg-cover bg-center;
+      animation: galleryKenBurns 9s ease-in-out infinite alternate;
+    }
+
+    /* Explore arrow — always faintly visible, brightens + shifts on card hover */
+    .gallery-explore-arrow {
+      @apply flex-center w-8 h-8 rounded-full bg-white/10 text-white/45 border border-white/10 flex-shrink-0;
+      transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+    }
+    .gallery-cat-card:hover .gallery-explore-arrow {
+      @apply bg-white/25 text-white border-white/35;
+      transform: translateX(5px);
+    }
+
 
     /* Ambient blurred background layer — GSAP owns opacity + zIndex */
     .gallery-bg {
@@ -425,50 +442,38 @@ body {
       will-change: transform;
     }
 
-    /* Over-sized image layer — wider than the slide so GSAP can slide it
-       horizontally (the internal parallax) with guaranteed slack on any photo. */
+    /* Over-sized image layer — 160% wide / 110% tall so GSAP has ~48px of
+       horizontal slack and ~12px of vertical slack for mouse parallax. */
     .gallery-slide-img {
       position: absolute;
-      top: 0;
-      left: -15%;
-      width: 130%;
-      height: 100%;
+      top: -5%;
+      left: -30%;
+      width: 160%;
+      height: 110%;
       will-change: transform;
 
       img {
         @apply w-full h-full object-cover object-center select-none pointer-events-none;
-        transition: filter 0.45s ease, transform 0.5s ease;
       }
     }
 
-    .gallery-slide:hover .gallery-slide-img img {
-      filter: blur(5px) brightness(0.5);
-      transform: scale(1.06);
-    }
-
-    /* Hover — blur the card and reveal its description */
+    /* Title/description — always softly visible at bottom, no hover toggle */
     .gallery-slide-info {
       @apply absolute inset-0 flex flex-col justify-end p-3.5 pointer-events-none;
       background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.9) 0%,
-        rgba(0, 0, 0, 0.45) 45%,
-        rgba(0, 0, 0, 0.05) 100%
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.18) 38%,
+        transparent 60%
       );
-      opacity: 0;
-      transition: opacity 0.4s ease;
 
       h4 {
         @apply text-[11px] font-bold text-white leading-tight;
       }
 
       p {
-        @apply text-[9px] text-white/70 mt-1 leading-snug;
+        @apply text-[9px] text-white/60 mt-1 leading-snug;
       }
-    }
-
-    .gallery-slide:hover .gallery-slide-info {
-      opacity: 1;
     }
 
     .gallery-back-btn {
@@ -495,7 +500,13 @@ body {
     }
   }
 
-  #home {
+  /* ── Gallery keyframes ─────────────────────────────────────────────── */
+  @keyframes galleryKenBurns {
+    from { transform: scale(1) translate(0%, 0%); }
+    to   { transform: scale(1.09) translate(-2.5%, -1.5%); }
+  }
+
+#home {
     @apply relative z-0 max-sm:hidden;
 
     ul {
