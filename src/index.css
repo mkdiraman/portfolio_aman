@@ -175,6 +175,10 @@ body {
     .techstack {
       @apply text-sm font-roboto p-5;
 
+      .terminal-cursor {
+        @apply font-normal text-[#00A154] select-none;
+      }
+
       .label {
         @apply flex items-center ms-10 mt-7;
       }
