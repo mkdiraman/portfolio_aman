@@ -554,7 +554,7 @@ const GALLERY_CONFIG = {
           name: "Nature Scene 4",
           description: "A beautiful view of nature",
           caption: "A beautiful view of nature",
-          url: "/gallery/nature/nature4.jpeg",
+          url: "/gallery/nature/nature3.jpeg",
         },
         {
           id: "nature-5",
@@ -562,7 +562,7 @@ const GALLERY_CONFIG = {
           name: "Nature Scene 5",
           description: "Serene landscapes of nature",
           caption: "Serene landscapes of nature",
-          url: "/gallery/nature/nature5.jpeg",
+          url: "/gallery/nature/nature2.jpeg",
         },
       ],
     },

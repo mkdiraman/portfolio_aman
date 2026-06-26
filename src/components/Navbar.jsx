@@ -40,8 +40,7 @@ const Navbar = () => {
   return (
     <nav>
       <div>
-        <img src="/images/logo.svg" alt="apple logo" />
-        <p>Aman&apos;s Portfolio</p>
+        <img src="/images/logo.png" className="w-10 h-10 m-1" alt="apple logo" />
         <ul>
           {navLinks.map(({ id, name, type }, i) => (
             <li

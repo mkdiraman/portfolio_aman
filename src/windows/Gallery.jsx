@@ -25,7 +25,8 @@ const restScale = (o) => (o === 0 ? CENTER_SCALE : 1);
 const restOpacity = (o) => (Math.abs(o) <= 1 ? 1 : Math.abs(o) === 2 ? 0.4 : 0);
 const restZ = (o) => (o === 0 ? 3 : Math.abs(o) === 1 ? 2 : 1);
 // Image layer slides opposite to the card's side → the crop pans as cards move.
-const restImgX = (o) => Math.max(-MAX_PARALLAX, Math.min(MAX_PARALLAX, -o * PARALLAX));
+const restImgX = (o) =>
+  Math.max(-MAX_PARALLAX, Math.min(MAX_PARALLAX, -o * PARALLAX));
 
 const Gallery = () => {
   const [view, setView] = useState("categories");
@@ -48,7 +49,12 @@ const Gallery = () => {
   const isAnimating = useRef(false);
   const timerRef = useRef(null); // holds the delayedCall so it can be killed on unmount
 
-  useEffect(() => () => { timerRef.current?.kill(); }, []);
+  useEffect(
+    () => () => {
+      timerRef.current?.kill();
+    },
+    [],
+  );
 
   const { categories } = GALLERY_CONFIG;
   const images = activeCategory?.images ?? [];
@@ -75,8 +81,19 @@ const Gallery = () => {
     inRef.current.style.backgroundImage = `url(${url})`;
     gsap.set(inRef.current, { opacity: 0, zIndex: 2 });
     gsap.set(outRef.current, { zIndex: 1 });
-    gsap.to(inRef.current, { opacity: 1, duration: 0.7, ease: "power2.out", overwrite: "auto" });
-    gsap.to(outRef.current, { opacity: 0, duration: 0.55, delay: 0.08, ease: "power2.in", overwrite: "auto" });
+    gsap.to(inRef.current, {
+      opacity: 1,
+      duration: 0.7,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+    gsap.to(outRef.current, {
+      opacity: 0,
+      duration: 0.55,
+      delay: 0.08,
+      ease: "power2.in",
+      overwrite: "auto",
+    });
     activeBgLayer.current = activeBgLayer.current === "A" ? "B" : "A";
   };
 
@@ -87,7 +104,11 @@ const Gallery = () => {
     slotRefs.current.forEach((el, i) => {
       if (!el) return;
       const o = i - K;
-      gsap.set(el, { scale: restScale(o), opacity: restOpacity(o), zIndex: restZ(o) });
+      gsap.set(el, {
+        scale: restScale(o),
+        opacity: restOpacity(o),
+        zIndex: restZ(o),
+      });
       if (imgRefs.current[i]) gsap.set(imgRefs.current[i], { x: restImgX(o) });
     });
   };
@@ -112,8 +133,18 @@ const Gallery = () => {
       if (!el) return;
       const role = i - K - dir; // where this slot is heading
       gsap.set(el, { zIndex: restZ(role) });
-      gsap.to(el, { scale: restScale(role), opacity: restOpacity(role), duration: DUR, ease: EASE });
-      if (imgRefs.current[i]) gsap.to(imgRefs.current[i], { x: restImgX(role), duration: DUR, ease: EASE });
+      gsap.to(el, {
+        scale: restScale(role),
+        opacity: restOpacity(role),
+        duration: DUR,
+        ease: EASE,
+      });
+      if (imgRefs.current[i])
+        gsap.to(imgRefs.current[i], {
+          x: restImgX(role),
+          duration: DUR,
+          ease: EASE,
+        });
     });
 
     timerRef.current = gsap.delayedCall(DUR, () => {
@@ -136,7 +167,10 @@ const Gallery = () => {
     activeIndexRef.current = 0;
     queueRef.current = 0;
     gsap.to(categoriesRef.current, {
-      opacity: 0, scale: 0.97, duration: 0.32, ease: "power2.in",
+      opacity: 0,
+      scale: 0.97,
+      duration: 0.32,
+      ease: "power2.in",
       onComplete: () => setView("carousel"),
     });
   };
@@ -145,7 +179,10 @@ const Gallery = () => {
     if (isAnimating.current) return;
     isAnimating.current = true;
     gsap.to(carouselRef.current, {
-      opacity: 0, scale: 0.97, duration: 0.35, ease: "power2.in",
+      opacity: 0,
+      scale: 0.97,
+      duration: 0.35,
+      ease: "power2.in",
       onComplete: () => {
         isAnimating.current = false;
         queueRef.current = 0;
@@ -165,11 +202,26 @@ const Gallery = () => {
     initBg(images[activeIndexRef.current]?.url);
 
     gsap.set(carouselRef.current, { opacity: 0 });
-    gsap.to(carouselRef.current, { opacity: 1, duration: 0.4, ease: "power2.out" });
-    gsap.from(slotRefs.current.filter(Boolean), {
-      y: 44, opacity: 0, duration: 0.7, stagger: 0.05, ease: "expo.out", delay: 0.06,
+    gsap.to(carouselRef.current, {
+      opacity: 1,
+      duration: 0.4,
+      ease: "power2.out",
     });
-    gsap.from(navRef.current, { y: 20, opacity: 0, duration: 0.5, delay: 0.26, ease: "expo.out" });
+    gsap.from(slotRefs.current.filter(Boolean), {
+      y: 44,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.05,
+      ease: "expo.out",
+      delay: 0.06,
+    });
+    gsap.from(navRef.current, {
+      y: 20,
+      opacity: 0,
+      duration: 0.5,
+      delay: 0.26,
+      ease: "expo.out",
+    });
   }, [view]);
 
   /* ── Categories entrance ── */
@@ -178,15 +230,18 @@ const Gallery = () => {
     gsap.set(categoriesRef.current, { opacity: 1, scale: 1 });
     gsap.fromTo(
       ".gallery-cat-card",
-      { y: 32, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.1, duration: 0.55, ease: "expo.out" },
+      { x: 86, opacity: 0 },
+      { x: 0, opacity: 1, stagger: 0.1, duration: 0.4, ease: "circ.in" },
     );
   }, [view]);
 
   return (
     <>
       {view === "categories" && (
-        <div ref={categoriesRef} className="flex flex-col h-[520px] bg-gradient-to-br from-[#0d0d14] to-gray-900">
+        <div
+          ref={categoriesRef}
+          className="flex flex-col h-[520px] bg-gradient-to-br from-[#0d0d14] to-gray-900"
+        >
           <div className="flex items-center justify-between px-4 py-3 bg-white/[0.04] border-b border-white/[0.07]">
             <WindowControls target="gallery" />
             <h2 className="text-[13px] font-semibold text-white/70">Gallery</h2>
@@ -201,8 +256,12 @@ const Gallery = () => {
                 onClick={() => openCategory(cat)}
               >
                 <div className="absolute inset-0 flex flex-col justify-end px-5 py-[22px] bg-gradient-to-t from-black/90 to-black/5">
-                  <span className="text-[19px] font-bold text-white tracking-[0.01em]">{cat.name}</span>
-                  <p className="text-xs text-white/55 mt-1.5">{cat.images.length} photos</p>
+                  <span className="text-[19px] font-bold text-white tracking-[0.01em]">
+                    {cat.name}
+                  </span>
+                  <p className="text-xs text-white/55 mt-1.5">
+                    {cat.images.length} photos
+                  </p>
                 </div>
               </div>
             ))}
@@ -234,8 +293,15 @@ const Gallery = () => {
               {SLOTS.map((offset, i) => {
                 const img = images[wrap(activeIndex + offset)];
                 return (
-                  <div key={offset} ref={(el) => (slotRefs.current[i] = el)} className="gallery-slide">
-                    <div ref={(el) => (imgRefs.current[i] = el)} className="gallery-slide-img">
+                  <div
+                    key={offset}
+                    ref={(el) => (slotRefs.current[i] = el)}
+                    className="gallery-slide"
+                  >
+                    <div
+                      ref={(el) => (imgRefs.current[i] = el)}
+                      className="gallery-slide-img"
+                    >
                       <img src={img.url} alt={img.title} draggable={false} />
                     </div>
                     <div className="gallery-slide-info">
@@ -249,11 +315,22 @@ const Gallery = () => {
           </div>
 
           {/* Centered bottom navigation */}
-          <div ref={navRef} className="absolute bottom-0 inset-x-0 z-10 h-16 flex items-center justify-center gap-3">
-            <button className="gallery-nav-btn" onClick={() => go(-1)} aria-label="Previous">
+          <div
+            ref={navRef}
+            className="absolute bottom-0 inset-x-0 z-10 h-16 flex items-center justify-center gap-3"
+          >
+            <button
+              className="gallery-nav-btn"
+              onClick={() => go(-1)}
+              aria-label="Previous"
+            >
               <ChevronLeft size={16} />
             </button>
-            <button className="gallery-nav-btn" onClick={() => go(1)} aria-label="Next">
+            <button
+              className="gallery-nav-btn"
+              onClick={() => go(1)}
+              aria-label="Next"
+            >
               <ChevronRight size={16} />
             </button>
           </div>
