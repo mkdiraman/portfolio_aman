@@ -74,10 +74,9 @@ body {
     @apply text-stone-600 flex flex-col justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none max-sm:h-screen max-sm:w-full max-sm:px-10;
 
     h1 {
-      filter:
-        drop-shadow(1px 2px 0px rgba(80, 60, 40, 0.30))
+      filter: drop-shadow(1px 2px 0px rgba(80, 60, 40, 0.3))
         drop-shadow(2px 4px 0px rgba(80, 60, 40, 0.18))
-        drop-shadow(3px 6px 0px rgba(80, 60, 40, 0.10))
+        drop-shadow(3px 6px 0px rgba(80, 60, 40, 0.1))
         drop-shadow(0 16px 24px rgba(0, 0, 0, 0.07));
     }
 
@@ -239,7 +238,12 @@ body {
 
     .contact-hero {
       @apply flex flex-col items-center justify-center pt-7 pb-6 px-6 select-none;
-      background: linear-gradient(145deg, #415fc8 0%, #6b8ef5 60%, #a5bfff 100%);
+      background: linear-gradient(
+        145deg,
+        #415fc8 0%,
+        #6b8ef5 60%,
+        #a5bfff 100%
+      );
 
       .contact-monogram {
         @apply w-16 h-16 rounded-full flex-center mb-3 text-3xl font-bold text-blue-700 bg-white/90 border-2 border-white/60 shadow-lg;
@@ -284,8 +288,12 @@ body {
       text-decoration: none;
       background: rgb(249 250 251 / 0.7);
       border: 1px solid rgb(243 244 246);
-      transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, border-color 0.1s;
+      transform: perspective(600px) rotateX(var(--rx, 0deg))
+        rotateY(var(--ry, 0deg));
+      transition:
+        transform 0.1s ease-out,
+        box-shadow 0.1s ease-out,
+        border-color 0.1s;
       will-change: transform;
 
       &:hover {
@@ -295,7 +303,7 @@ body {
 
       /* mouse-tracking spotlight */
       &::before {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
@@ -315,7 +323,7 @@ body {
 
       /* shimmer sweep */
       &::after {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
@@ -336,11 +344,11 @@ body {
 
       &:hover::after {
         opacity: 1;
-        animation: contact-shimmer 0.7s ease-out both;
+        animation: contact-shimmer 1s ease;
       }
 
       .contact-icon {
-        @apply w-12 h-12 rounded-2xl flex-center flex-shrink-0 overflow-hidden p-2.5 shadow-sm;
+        @apply w-18 h-18 rounded-2xl flex-center shrink-0 overflow-hidden p-2.5 shadow-sm;
 
         img {
           @apply w-full h-full object-contain;
@@ -363,18 +371,14 @@ body {
           white-space: nowrap;
         }
       }
+    }
 
-      .contact-action {
-        @apply flex-shrink-0;
-      }
+    .contact-card:hover .contact-handle {
+      color: var(--color-blue-ink);
+    }
 
-      .contact-chevron {
-        @apply text-gray-300 transition-colors duration-150;
-      }
-
-      &:hover .contact-chevron {
-        @apply text-blue-400;
-      }
+    .contact-copied {
+      @apply flex items-center justify-center gap-1 text-green-500;
     }
 
     .contact-footer {
@@ -387,8 +391,12 @@ body {
   }
 
   @keyframes contact-shimmer {
-    from { background-position: 200% 0; }
-    to   { background-position: -100% 0; }
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
   }
 
   #photos {

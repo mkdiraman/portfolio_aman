@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ChevronRight, Check } from "lucide-react";
+import clsx from "clsx";
+import { Check } from "lucide-react";
 import WindowWrapper from "#hoc/WindowWrapper";
 import WindowControls from "#components/WindowControls";
 import { contacts } from "#constants";
@@ -20,7 +21,7 @@ const Contact = () => {
     gsap.fromTo(
       heroRef.current,
       { opacity: 0, y: -8 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", delay: 0.15 }
+      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", delay: 0.15 },
     );
 
     const items = listRef.current?.querySelectorAll(".contact-card-wrap");
@@ -36,7 +37,7 @@ const Contact = () => {
           stagger: 0.06,
           ease: "power2.out",
           delay: 0.25,
-        }
+        },
       );
     }
   }, [isOpen]);
@@ -46,10 +47,13 @@ const Contact = () => {
   const handleEmailCopy = (e, contact) => {
     if (!isEmailContact(contact)) return;
     e.preventDefault();
-    navigator.clipboard.writeText(contact.handle).then(() => {
-      setCopiedId(contact.id);
-      setTimeout(() => setCopiedId(null), 2000);
-    }).catch(() => {});
+    navigator.clipboard
+      .writeText(contact.handle)
+      .then(() => {
+        setCopiedId(contact.id);
+        setTimeout(() => setCopiedId(null), 2000);
+      })
+      .catch(() => {});
   };
 
   const handleCardMouseMove = (e) => {
@@ -57,8 +61,8 @@ const Contact = () => {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    card.style.setProperty("--rx", `${((y / rect.height) - 0.5) * -14}deg`);
-    card.style.setProperty("--ry", `${((x / rect.width) - 0.5) * 14}deg`);
+    card.style.setProperty("--rx", `${(y / rect.height - 0.5) * -14}deg`);
+    card.style.setProperty("--ry", `${(x / rect.width - 0.5) * 14}deg`);
     card.style.setProperty("--sx", `${(x / rect.width) * 100}%`);
     card.style.setProperty("--sy", `${(y / rect.height) * 100}%`);
   };
@@ -80,7 +84,7 @@ const Contact = () => {
 
       <div ref={heroRef} className="contact-hero">
         <div className="contact-monogram">A</div>
-        <h3>Aman Singh</h3>
+        <h3>Amandeep Singh</h3>
         <p>Full Stack Developer · Vancouver, BC</p>
       </div>
 
@@ -88,7 +92,10 @@ const Contact = () => {
         {contacts.map((contact, i) => (
           <li
             key={contact.id}
-            className={`contact-card-wrap${isLastOdd && i === contacts.length - 1 ? " contact-card-full" : ""}`}
+            className={clsx(
+              "contact-card-wrap",
+              isLastOdd && i === contacts.length - 1 && "contact-card-full",
+            )}
           >
             <a
               href={contact.link}
@@ -99,22 +106,23 @@ const Contact = () => {
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             >
-              <div className="contact-icon" style={{ background: contact.bg }}>
+              <div className="contact-icon">
                 <img src={contact.icon} alt={contact.name} />
               </div>
 
               <div className="contact-card-info">
                 <p className="contact-name">{contact.name}</p>
-                <p className="contact-handle">{contact.handle}</p>
+                <p className="contact-handle">
+                  {copiedId === contact.id ? (
+                    <span className="contact-copied">
+                      <Check size={11} strokeWidth={2.5} />
+                      Copied!
+                    </span>
+                  ) : (
+                    contact.handle
+                  )}
+                </p>
               </div>
-
-              <span className="contact-action">
-                {copiedId === contact.id ? (
-                  <Check size={13} className="text-green-500" />
-                ) : (
-                  <ChevronRight size={14} className="contact-chevron" />
-                )}
-              </span>
             </a>
           </li>
         ))}

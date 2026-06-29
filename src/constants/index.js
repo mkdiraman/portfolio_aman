@@ -156,39 +156,27 @@ const contacts = [
     name: "GitHub",
     handle: "@mkdiraman",
     icon: "/contact_icons/github.svg",
-    bg: "#24292e",
     link: "https://github.com/mkdiraman",
   },
   {
     id: 2,
     name: "LinkedIn",
     handle: "Amandeep Singh",
-    icon: "/contact_icons/linkedin.svg",
-    bg: "#0a66c2",
+    icon: "/contact_icons/linkedin.png",
     link: "https://www.linkedin.com/in/amandeepsinghdev",
   },
   {
     id: 3,
-    name: "Twitter / X",
-    handle: "@mkdiraman",
-    icon: "/contact_icons/twitter.svg",
-    bg: "#000000",
-    link: "https://twitter.com/mkdiraman",
+    name: "Discord",
+    handle: "fps_aman",
+    icon: "/contact_icons/discord-logo.webp",
+    link: "https://discord.com/users/fpsaman",
   },
   {
     id: 4,
-    name: "Discord",
-    handle: "mkdiraman",
-    icon: "/contact_icons/discord-logo-discord-icon-transparent-free-png.webp",
-    bg: "#ffffff",
-    link: "https://discord.com/users/mkdiraman",
-  },
-  {
-    id: 5,
     name: "Email",
     handle: "amn.s.dev@gmail.com",
-    icon: "/images/google_mail_gmail_logo_icon_159346.webp",
-    bg: "#ffffff",
+    icon: "/contact_icons/google_mail.webp",
     link: "mailto:amn.s.dev@gmail.com",
   },
 ];
@@ -582,7 +570,6 @@ const GALLERY_CONFIG = {
           description: "Ink pots on top of Johnston Canyon",
           caption: "Ink pots on top of Johnston Canyon",
           url: "/gallery/nature/nature5.jpeg",
-         
         },
         {
           id: "nature-3",
@@ -727,6 +714,6 @@ const GALLERY_CONFIG = {
       ],
     },
   ],
-};  
+};
 
 export { INITIAL_Z_INDEX, WINDOW_CONFIG, GALLERY_CONFIG };
