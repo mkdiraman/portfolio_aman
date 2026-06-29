@@ -2,7 +2,7 @@ import Navbar from "#components/Navbar";
 import Welcome from "#components/Welcome";
 import Dock from "#components/Dock";
 import InteractiveGridBackground from "#components/InteractiveGridBackground";
-import { Terminal, Resume, Finder, FileViewer, Gallery } from "#windows";
+import { Terminal, Resume, Finder, FileViewer, Gallery, Contact } from "#windows";
 import { Draggable } from "gsap/Draggable";
 import { gsap } from "gsap";
 
@@ -32,6 +32,7 @@ const App = () => {
       <Finder />
       <FileViewer />
       <Gallery />
+      <Contact />
     </InteractiveGridBackground>
   );
 };

@@ -7,9 +7,8 @@ const FONT_WEIGHT = {
 };
 
 const SKILLS = [
-  "Full Stack Dev",
-  "React Specialist",
-  "Cloud Architect",
+  "Snowboarder",
+  "Full-Stack Developer",
   "UI Craftsman",
   "Based in Vancouver",
 ];
@@ -72,8 +71,8 @@ const setupTextHover = (container, type) => {
   };
 };
 
-const ACCENT = "#415fc8";   // blue-ink brand accent
-const DIM    = "#a8a29e";   // stone-400 — muted for non-active words
+const ACCENT = "#415fc8"; // blue-ink brand accent
+const DIM = "#a8a29e"; // stone-400 — muted for non-active words
 
 // Paint both the original slot and the seamless duplicate so the snap is invisible
 const paintWord = (refs, origIdx, total, color) => {
@@ -106,12 +105,22 @@ const LoopingSkills = ({ words }) => {
 
     // Bracket width matches the initial centre word
     if (selectorRef.current && itemRefs.current[initCenter]) {
-      gsap.set(selectorRef.current, { width: itemRefs.current[initCenter].offsetWidth });
+      gsap.set(selectorRef.current, {
+        width: itemRefs.current[initCenter].offsetWidth,
+      });
     }
 
     let idx = 0;
 
     const id = setInterval(() => {
+      // Reset at the start of the tick after a full cycle — reliable even when
+      // the tab is hidden and GSAP pauses, causing onComplete to fire late.
+      if (idx >= total) {
+        gsap.killTweensOf(listRef.current, "y");
+        gsap.set(listRef.current, { y: 0 });
+        idx = 0;
+      }
+
       const prevCenter = centerOf(idx);
       idx++;
       const nextCenter = centerOf(idx);
@@ -120,32 +129,32 @@ const LoopingSkills = ({ words }) => {
         y: -(idx * itemH),
         duration: 1.2,
         ease: "power2.inOut",
-        onComplete: () => {
-          // y=-(total×itemH) lands on the duplicate of item[1] — same visual as
-          // y=0 — so snapping back is invisible.
-          if (idx === total) {
-            idx = 0;
-            gsap.set(listRef.current, { y: 0 });
-          }
-        },
       });
 
       // Color shares duration + ease with the scroll so the arriving word
       // hits full accent exactly when it crosses the centre line.
       [prevCenter, prevCenter + total].forEach((i) => {
         if (itemRefs.current[i])
-          gsap.to(itemRefs.current[i], { color: DIM, duration: 1.2, ease: "power2.inOut" });
+          gsap.to(itemRefs.current[i], {
+            color: DIM,
+            duration: 1.2,
+            ease: "power2.inOut",
+          });
       });
       [nextCenter, nextCenter + total].forEach((i) => {
         if (itemRefs.current[i])
-          gsap.to(itemRefs.current[i], { color: ACCENT, duration: 1.2, ease: "power2.inOut" });
+          gsap.to(itemRefs.current[i], {
+            color: ACCENT,
+            duration: 1.2,
+            ease: "power2.inOut",
+          });
       });
 
       const nextEl = itemRefs.current[nextCenter];
       if (nextEl && selectorRef.current) {
         gsap.to(selectorRef.current, {
           width: nextEl.offsetWidth,
-          duration: 0.5,
+          duration: 1.5,
           ease: "power2.out",
         });
       }
@@ -169,7 +178,11 @@ const LoopingSkills = ({ words }) => {
               key={i}
               ref={(el) => (itemRefs.current[i] = el)}
               className="font-georama whitespace-nowrap tracking-tight"
-              style={{ fontVariationSettings: '"wght" 260', lineHeight: "1.2", color: DIM }}
+              style={{
+                fontVariationSettings: '"wght" 260',
+                lineHeight: "1.2",
+                color: DIM,
+              }}
             >
               {word}
             </li>
@@ -182,10 +195,22 @@ const LoopingSkills = ({ words }) => {
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20"
           style={{ height: "1.4em" }}
         >
-          <div className="absolute top-0 left-0 border-t-[1.5px] border-l-[1.5px] border-stone-400/60" style={{ width: 9, height: 8 }} />
-          <div className="absolute top-0 right-0 border-t-[1.5px] border-r-[1.5px] border-stone-400/60" style={{ width: 9, height: 8 }} />
-          <div className="absolute bottom-0 left-0 border-b-[1.5px] border-l-[1.5px] border-stone-400/60" style={{ width: 9, height: 8 }} />
-          <div className="absolute bottom-0 right-0 border-b-[1.5px] border-r-[1.5px] border-stone-400/60" style={{ width: 9, height: 8 }} />
+          <div
+            className="absolute top-0 left-0 border-t-[1.5px] border-l-[1.5px] border-stone-600"
+            style={{ width: 9, height: 8 }}
+          />
+          <div
+            className="absolute top-0 right-0 border-t-[1.5px] border-r-[1.5px] border-stone-600"
+            style={{ width: 9, height: 8 }}
+          />
+          <div
+            className="absolute bottom-0 left-0 border-b-[1.5px] border-l-[1.5px] border-stone-600"
+            style={{ width: 9, height: 8 }}
+          />
+          <div
+            className="absolute bottom-0 right-0 border-b-[1.5px] border-r-[1.5px] border-stone-600"
+            style={{ width: 9, height: 8 }}
+          />
         </div>
       </div>
     </div>
@@ -197,29 +222,6 @@ const Welcome = () => {
 
   useGSAP(() => {
     const titleCleanUp = setupTextHover(titleRef.current, "title");
-
-    // Wave: sine eases give the smooth arc of a real wave; stagger spreads it letter by letter
-    const letters = titleRef.current?.querySelectorAll("span");
-    if (letters?.length) {
-      gsap
-        .timeline({ repeat: -1, repeatDelay: 2.5 })
-        .to(letters, {
-          y: -22,
-          rotateX: -16,
-          transformPerspective: 220,
-          duration: 0.65,
-          stagger: { each: 0.14 },
-          ease: "sine.out",
-        })
-        .to(letters, {
-          y: 0,
-          rotateX: 0,
-          duration: 0.65,
-          stagger: { each: 0.14 },
-          ease: "sine.in",
-        });
-    }
-
     return () => titleCleanUp();
   }, []);
 
