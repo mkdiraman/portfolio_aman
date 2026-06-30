@@ -106,23 +106,51 @@ body {
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
     div {
-      @apply flex items-center max-sm:w-full max-sm:justify-center gap-5;
+      @apply flex items-center max-sm:w-full max-sm:justify-center gap-3;
 
       &:last-child {
         @apply max-sm:hidden;
       }
     }
 
-    ul {
-      @apply flex items-center gap-5 max-sm:hidden;
+    .nav-logo-wrap {
+      @apply flex-center cursor-pointer;
+    }
 
-      p {
-        @apply text-sm cursor-pointer hover:underline transition-all;
+    .nav-logo {
+      @apply w-6 h-6 transition-all duration-200;
+
+      .nav-logo-wrap:hover & {
+        filter: brightness(1.3) drop-shadow(0 0 6px rgba(65, 95, 200, 0.55));
+      }
+    }
+
+    ul {
+      @apply flex items-center gap-0.5 max-sm:hidden;
+    }
+
+    .nav-link {
+      @apply cursor-pointer;
+    }
+
+    .nav-pill {
+      @apply block px-3.5 py-1.5 rounded-xl text-sm font-medium text-white/60 transition-all duration-200 select-none;
+
+      &:hover {
+        @apply text-white;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 0 14px rgba(65, 95, 200, 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      &:active {
+        @apply scale-95;
       }
     }
 
     time {
-      @apply text-sm font-medium text-white/80;
+      @apply text-sm font-medium text-white/70;
     }
   }
 }
@@ -133,7 +161,19 @@ body {
   }
 
   .icon-hover {
-    @apply p-1 rounded cursor-default transition-all duration-150 hover:bg-white/10;
+    @apply p-1.5 rounded-xl cursor-default transition-all duration-200;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 0 12px rgba(65, 95, 200, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      scale: 1.1;
+    }
+
+    &:active {
+      scale: 0.9;
+    }
   }
 
   #welcome {
@@ -205,7 +245,10 @@ body {
   }
 
   #window-header {
-    @apply relative z-10 flex items-center justify-between px-4 py-3 rounded-t-lg bg-gray-50 border-b border-gray-200 select-none text-sm text-gray-400;
+    @apply relative z-10 flex items-center justify-between px-4 py-3 rounded-t-lg border-b select-none text-sm;
+    background-color: var(--tk-bg-header);
+    border-color: var(--tk-border);
+    color: var(--tk-text-muted);
   }
 
   #safari {
@@ -484,7 +527,9 @@ body {
     @apply absolute w-3xl left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl;
 
     .sidebar {
-      @apply w-48 bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3;
+      @apply w-48 border-r flex flex-col p-5 space-y-3;
+      background-color: var(--tk-bg-sidebar);
+      border-color: var(--tk-border);
 
       h3 {
         @apply text-xs font-medium text-gray-400 mb-1;
@@ -508,8 +553,9 @@ body {
     }
 
     .content {
-      @apply flex-1 p-8 bg-white max-w-2xl relative;
+      @apply flex-1 p-8 max-w-2xl relative min-h-[400px];
       @apply text-sm text-center font-medium w-40;
+      background-color: var(--tk-bg-window);
 
       li {
         @apply absolute flex items-center flex-col gap-3;
@@ -525,10 +571,12 @@ body {
   }
 
   #fileviewer {
-    @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply w-xl absolute top-40 left-2/12 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    background-color: var(--tk-bg-window);
 
     .preview {
-      @apply p-3 bg-gray-100 flex items-center justify-center;
+      @apply p-3 flex items-center justify-center;
+      background-color: var(--tk-bg-preview);
 
       img {
         @apply max-w-full max-h-[68vh] object-contain object-center rounded-lg shadow-md;
@@ -536,7 +584,7 @@ body {
     }
 
     .text-content {
-      @apply p-6 space-y-3 max-h-[70vh] overflow-y-auto;
+      @apply p-6 space-y-3 max-h-[80vh] overflow-y-auto;
 
       p {
         @apply text-sm text-gray-700 leading-relaxed;
@@ -750,12 +798,6 @@ body {
       inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
-  html.dark #window-header {
-    background-color: var(--tk-bg-header);
-    border-color: var(--tk-border);
-    color: var(--tk-text-muted);
-  }
-
   html.dark #safari,
   html.dark #terminal,
   html.dark #contact,
@@ -795,18 +837,6 @@ body {
     border-color: var(--tk-border);
   }
 
-  html.dark #finder .sidebar {
-    background-color: var(--tk-bg-sidebar);
-    border-color: var(--tk-border);
-  }
-
-  html.dark #finder .content {
-    background-color: var(--tk-bg-window);
-  }
-
-  html.dark #fileviewer .preview {
-    background-color: var(--tk-bg-preview);
-  }
   html.dark #fileviewer .text-content p {
     color: var(--tk-text-body);
   }

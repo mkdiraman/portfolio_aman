@@ -6,57 +6,98 @@ import { navLinks } from "#constants";
 import useWindowStore from "#store/window";
 import ThemeToggle from "#components/ThemeToggle";
 
+const LINK_RADIUS = 90;
+const LOGO_RADIUS = 70;
+
+// Applies a non-linear magnetic pull toward el's centre, or resets if out of range.
+const attract = (el, mover, e, radius, strength) => {
+  const { left, top, width, height } = el.getBoundingClientRect();
+  const dx = e.clientX - (left + width / 2);
+  const dy = e.clientY - (top + height / 2);
+  const dist = Math.sqrt(dx * dx + dy * dy);
+  if (dist < radius) {
+    const pull = Math.pow(1 - dist / radius, 1.5);
+    mover.xTo(dx * pull * strength);
+    mover.yTo(dy * pull * strength * 0.75);
+  } else {
+    mover.xTo(0);
+    mover.yTo(0);
+  }
+};
+
+const snap = (el) =>
+  gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.28)" });
+
 const Navbar = () => {
   const { openWindow } = useWindowStore();
+  const navRef = useRef(null);
+  const logoRef = useRef(null);
   const linkRefs = useRef([]);
 
   useGSAP(() => {
-    const cleanups = linkRefs.current.map((el) => {
-      if (!el) return null;
+    const nav = navRef.current;
+    if (!nav) return;
 
-      const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3.out" });
-      const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3.out" });
+    const items = linkRefs.current.filter(Boolean);
 
-      const onMove = (e) => {
-        const { left, top, width, height } = el.getBoundingClientRect();
-        xTo((e.clientX - (left + width / 2)) * 0.35);
-        yTo((e.clientY - (top + height / 2)) * 0.35);
-      };
+    // One quickTo pair per nav link
+    const movers = items.map((el) => ({
+      el,
+      xTo: gsap.quickTo(el, "x", { duration: 0.55, ease: "power3.out" }),
+      yTo: gsap.quickTo(el, "y", { duration: 0.55, ease: "power3.out" }),
+    }));
 
-      const onLeave = () => {
-        gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" });
-      };
+    // Logo quickTo
+    const logo = logoRef.current;
+    const logoMover = logo
+      ? {
+          xTo: gsap.quickTo(logo, "x", { duration: 0.55, ease: "power3.out" }),
+          yTo: gsap.quickTo(logo, "y", { duration: 0.55, ease: "power3.out" }),
+        }
+      : null;
 
-      el.addEventListener("mousemove", onMove);
-      el.addEventListener("mouseleave", onLeave);
-      return () => {
-        el.removeEventListener("mousemove", onMove);
-        el.removeEventListener("mouseleave", onLeave);
-      };
-    });
+    const onMove = (e) => {
+      movers.forEach(({ el, xTo, yTo }) =>
+        attract(el, { xTo, yTo }, e, LINK_RADIUS, 0.5),
+      );
+      if (logo && logoMover) attract(logo, logoMover, e, LOGO_RADIUS, 0.45);
+    };
 
-    return () => cleanups.forEach((fn) => fn?.());
+    const onLeave = () => {
+      items.forEach(snap);
+      if (logo) snap(logo);
+    };
+
+    nav.addEventListener("mousemove", onMove);
+    nav.addEventListener("mouseleave", onLeave);
+    return () => {
+      nav.removeEventListener("mousemove", onMove);
+      nav.removeEventListener("mouseleave", onLeave);
+    };
   }, []);
 
   return (
-    <nav>
+    <nav ref={navRef}>
       <div>
-        <img src="/images/hd_logo.png" className="w-5 h-5 m-1" alt="logo" />
+        <div ref={logoRef} className="nav-logo-wrap">
+          <img src="/images/hd_logo.png" className="nav-logo" alt="logo" />
+        </div>
         <ul>
           {navLinks.map(({ id, name, type }, i) => (
             <li
               key={id}
               ref={(el) => (linkRefs.current[i] = el)}
+              className="nav-link"
               onClick={() => openWindow(type)}
             >
-              <p>{name}</p>
+              <span className="nav-pill">{name}</span>
             </li>
           ))}
         </ul>
       </div>
       <div>
         <ThemeToggle />
-        <time> {dayjs().format("ddd MMM D h:mm A")} </time>
+        <time>{dayjs().format("ddd MMM D h:mm A")}</time>
       </div>
     </nav>
   );
