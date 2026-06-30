@@ -1,5 +1,5 @@
 import { useState } from "react";
-import WindowWrapper from "../hoc/WindowWrapper";
+import WindowWrapper from "#hoc/WindowWrapper";
 import WindowControls from "#components/WindowControls";
 import { Download } from "lucide-react";
 import { Document, Page, pdfjs } from "react-pdf";

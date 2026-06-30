@@ -47,6 +47,7 @@ const Contact = () => {
   const handleEmailCopy = (e, contact) => {
     if (!isEmailContact(contact)) return;
     e.preventDefault();
+    if (!navigator.clipboard) return;
     navigator.clipboard
       .writeText(contact.handle)
       .then(() => {

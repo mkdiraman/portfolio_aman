@@ -2,7 +2,7 @@ import { useRef } from "react";
 import dayjs from "dayjs";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { navLinks, navIcons } from "#constants";
+import { navLinks } from "#constants";
 import useWindowStore from "#store/window";
 import ThemeToggle from "#components/ThemeToggle";
 
@@ -41,7 +41,7 @@ const Navbar = () => {
   return (
     <nav>
       <div>
-        {/* <img src="/images/logo.png" className="w-10 h-10 m-1" alt="apple logo" /> */}
+        <img src="/images/hd_logo.png" className="w-5 h-5 m-1" alt="logo" />
         <ul>
           {navLinks.map(({ id, name, type }, i) => (
             <li

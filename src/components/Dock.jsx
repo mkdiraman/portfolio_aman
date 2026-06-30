@@ -7,7 +7,7 @@ import useWindowStore from "#store/window";
 
 const Dock = () => {
   const dockRef = useRef(null);
-  const { openWindow, closeWindow, focusWindow, windows } = useWindowStore();
+  const { openWindow, closeWindow, windows } = useWindowStore();
 
   useGSAP(() => {
     const dock = dockRef.current;

@@ -22,6 +22,7 @@ const Terminal = () => {
   useGSAP(() => {
     if (!isOpen) return;
 
+    if (!contentRef.current || !commandRef.current) return;
     const items = contentRef.current.querySelectorAll(":scope > li");
 
     // Reset to initial state

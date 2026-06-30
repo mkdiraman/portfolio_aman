@@ -16,13 +16,6 @@ const navLinks = [
   },
 ];
 
-const navIcons = [
-  {
-    id: 1,
-    img: "/icons/mode.svg",
-  },
-];
-
 const dockApps = [
   {
     id: "finder",
@@ -57,7 +50,7 @@ const techStack = [
   },
   {
     category: "Cloud",
-    items: ["AWS", " S3", " EC2", "CloudFront", "Cognito", "DDB"],
+    items: ["AWS", "S3", "EC2", "CloudFront", "Cognito", "DDB"],
   },
   {
     category: "Styling",
@@ -75,30 +68,6 @@ const techStack = [
   {
     category: "Mobile",
     items: ["React Native", "Swift", "Flutter"],
-  },
-];
-
-const socials = [
-  {
-    id: 1,
-    text: "Github",
-    icon: "/icons/github.svg",
-    bg: "#f4656b",
-    link: "https://github.com/mkdiraman",
-  },
-  {
-    id: 2,
-    text: "LinkedIn",
-    icon: "/icons/linkedin.svg",
-    bg: "#05b6f6",
-    link: "https://www.linkedin.com/amandeepsinghdev",
-  },
-  {
-    id: 3,
-    text: "Instagram",
-    icon: "/icons/instagram.svg",
-    bg: "#ff866b",
-    link: "https://www.instagram.com/amanswizz/",
   },
 ];
 
@@ -133,63 +102,7 @@ const contacts = [
   },
 ];
 
-const photosLinks = [
-  {
-    id: 1,
-    icon: "/icons/gicon1.svg",
-    title: "Library",
-  },
-  {
-    id: 2,
-    icon: "/icons/gicon2.svg",
-    title: "Memories",
-  },
-  {
-    id: 3,
-    icon: "/icons/file.svg",
-    title: "Places",
-  },
-  {
-    id: 4,
-    icon: "/icons/gicon4.svg",
-    title: "People",
-  },
-  {
-    id: 5,
-    icon: "/icons/gicon5.svg",
-    title: "Favorites",
-  },
-];
-
-const gallery = [
-  {
-    id: 1,
-    img: "/images/gal1.png",
-  },
-  {
-    id: 2,
-    img: "/images/gal2.png",
-  },
-  {
-    id: 3,
-    img: "/images/gal3.png",
-  },
-  {
-    id: 4,
-    img: "/images/gal4.png",
-  },
-];
-
-export {
-  navLinks,
-  navIcons,
-  dockApps,
-  techStack,
-  socials,
-  contacts,
-  photosLinks,
-  gallery,
-};
+export { navLinks, dockApps, techStack, contacts };
 
 const WORK_LOCATION = {
   id: 1,
@@ -415,6 +328,7 @@ const RESUME_LOCATION = {
       icon: "/images/pdf.png",
       kind: "file",
       fileType: "pdf",
+      position: "top-10 left-10",
     },
   ],
 };

@@ -1,5 +1,6 @@
-import { useState, useLayoutEffect, useEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 import { Sun, Moon } from "lucide-react";
 
 const ThemeToggle = () => {
@@ -17,7 +18,7 @@ const ThemeToggle = () => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
-  useEffect(() => {
+  useGSAP(() => {
     const sun = sunRef.current;
     const moon = moonRef.current;
 

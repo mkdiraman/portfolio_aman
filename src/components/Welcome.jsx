@@ -161,7 +161,7 @@ const LoopingSkills = ({ words }) => {
     }, 2200);
 
     return () => clearInterval(id);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- total is constant (SKILLS.length)
 
   return (
     <div className="flex items-center justify-center mt-5">

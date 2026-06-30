@@ -17,19 +17,22 @@ const InteractiveGridBackground = ({
   fadeIntensity = 20,
   idleRandomCount = 5,
   className,
-  // dangerouslySetInnerHTML intentionally excluded from the spread
-  dangerouslySetInnerHTML: _,
+  // eslint-disable-next-line no-unused-vars
+  dangerouslySetInnerHTML: _dangerouslySetInnerHTML,
   ...props
 }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => document.documentElement.classList.contains("dark"),
+  );
 
   const lineColor = isDarkMode ? darkGridColor : gridColor;
 
   const trailRef = useRef([]);
   const idleTargetsRef = useRef([]);
   const idlePositionsRef = useRef([]);
+  // eslint-disable-next-line react-hooks/purity
   const lastMouseTimeRef = useRef(Date.now());
 
   // Narrow the observer to class-attribute changes only so spurious attribute

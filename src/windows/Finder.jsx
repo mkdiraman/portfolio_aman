@@ -2,7 +2,6 @@ import WindowControls from "#components/WindowControls";
 import WindowWrapper from "#hoc/WindowWrapper";
 import { Search } from "lucide-react";
 import { locations } from "#constants";
-import React from "react";
 import useLocationStore from "#store/location";
 import clsx from "clsx";
 import useWindowStore from "#store/window";
