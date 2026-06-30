@@ -26,15 +26,9 @@ const navIcons = [
 const dockApps = [
   {
     id: "finder",
-    name: "Portfolio", // was "Finder"
+    name: "Finder", 
+    canOpen: true,
     icon: "finder.png",
-    canOpen: true,
-  },
-  {
-    id: "safari",
-    name: "Articles", // was "Safari"
-    icon: "safari.png",
-    canOpen: true,
   },
   {
     id: "gallery",
@@ -53,30 +47,6 @@ const dockApps = [
     name: "Skills", // was "Terminal"
     icon: "terminal.png",
     canOpen: true,
-  },
-];
-
-const blogPosts = [
-  {
-    id: 1,
-    date: "",
-    title: "",
-    image: "",
-    link: "",
-  },
-  {
-    id: 2,
-    date: "",
-    title: "",
-    image: "",
-    link: "",
-  },
-  {
-    id: 3,
-    date: "",
-    title: "",
-    image: "",
-    link: "",
   },
 ];
 
@@ -214,7 +184,6 @@ export {
   navLinks,
   navIcons,
   dockApps,
-  blogPosts,
   techStack,
   socials,
   contacts,
@@ -417,45 +386,17 @@ const ABOUT_LOCATION = {
   children: [
     {
       id: 1,
-      name: "me.png",
-      icon: "/images/image.png",
-      kind: "file",
-      fileType: "img",
-      position: "top-10 left-5",
-      imageUrl: "/images/",
-    },
-    {
-      id: 2,
-      name: "casual-me.png",
-      icon: "/images/image.png",
-      kind: "file",
-      fileType: "img",
-      position: "top-28 right-72",
-      imageUrl: "/images/",
-    },
-    {
-      id: 3,
-      name: "conference-me.png",
-      icon: "/images/",
-      kind: "file",
-      fileType: "img",
-      position: "top-52 left-80",
-      imageUrl: "/images/",
-    },
-    {
-      id: 4,
       name: "about-me.txt",
       icon: "/images/txt.png",
       kind: "file",
       fileType: "txt",
-      position: "top-60 left-5",
+      position: "top-10 left-10",
       subtitle: "Get to know me a little more :)",
-      image: "/images/",
       description: [
-        "Hey! I’m Aman 👋, a full stack developer who enjoys building sleek, interactive and robust applications.",
-        "I’m a big advocate of clean UI/UX and well-structured and maintainable code.",
-        "I believe in continuous learning and always try to keep myself updated with the latest technologies and trends.",
-        "Other than building, I love snowboarding, trekking and football (the real one ⚽️).",
+        "Hey! I’m Aman, a full-stack developer who enjoys building sleek, interactive, and robust applications.",
+        "I’m a big advocate of clean UI/UX and well-structured, maintainable code.",
+        "I believe in continuous learning and always try to keep up with the latest technologies and trends.",
+        "Outside of building things, I love snowboarding, trekking, and football (the real one).",
       ],
     },
   ],
@@ -490,7 +431,6 @@ const WINDOW_CONFIG = {
   finder: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   resume: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
-  safari: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   gallery: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   fileviewer: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
