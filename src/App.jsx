@@ -13,7 +13,7 @@ const App = () => {
     <InteractiveGridBackground
       gridSize={40}
       gridColor="#b8c8d6"
-      darkGridColor="#b8c8d6"
+      darkGridColor="rgba(184, 200, 214, 0.22)"
       effectColor="rgba(65, 95, 200, 0.55)"
       darkEffectColor="rgba(65, 95, 200, 0.55)"
       trailLength={4}

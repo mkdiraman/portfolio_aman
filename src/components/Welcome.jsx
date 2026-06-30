@@ -1,4 +1,4 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 
@@ -217,8 +217,29 @@ const LoopingSkills = ({ words }) => {
   );
 };
 
+const TITLE_CLASS_BASE =
+  "text-9xl italic font-georama bg-clip-text text-transparent antialiased select-none inline-block px-[0.08em] -mx-[0.08em]";
+const TITLE_CLASS_LIGHT =
+  `${TITLE_CLASS_BASE} bg-gradient-to-b from-stone-900 via-stone-700 to-stone-400 [-webkit-text-stroke:0.5px_rgba(0,0,0,0.15)]`;
+const TITLE_CLASS_DARK =
+  `${TITLE_CLASS_BASE} bg-gradient-to-b from-stone-100 via-stone-300 to-stone-500 [-webkit-text-stroke:0.5px_rgba(255,255,255,0.08)]`;
+
 const Welcome = () => {
   const titleRef = useRef(null);
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => document.documentElement.classList.contains("dark"),
+  );
+
+  useEffect(() => {
+    const update = () =>
+      setIsDarkMode(document.documentElement.classList.contains("dark"));
+    const obs = new MutationObserver(update);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => obs.disconnect();
+  }, []);
 
   useGSAP(() => {
     const titleCleanUp = setupTextHover(titleRef.current, "title");
@@ -227,12 +248,8 @@ const Welcome = () => {
 
   return (
     <section id="welcome">
-      {/* Stacked drop-shadow layers simulate 3D extrusion on the clipped gradient text */}
       <h1 ref={titleRef}>
-        {renderText(
-          "Aman",
-          "text-9xl italic font-georama bg-clip-text text-transparent bg-gradient-to-b from-stone-900 via-stone-700 to-stone-400 [-webkit-text-stroke:0.5px_rgba(0,0,0,0.15)] antialiased select-none inline-block px-[0.08em] -mx-[0.08em]",
-        )}
+        {renderText("Aman", isDarkMode ? TITLE_CLASS_DARK : TITLE_CLASS_LIGHT)}
       </h1>
 
       <LoopingSkills words={SKILLS} />

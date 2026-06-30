@@ -98,8 +98,8 @@ const Terminal = () => {
           <p>
             <Check size={16} /> all stacks loaded successfully (100%)
           </p>
-          <p className="text-black">
-            <Flag size={15} fill="black" />
+          <p>
+            <Flag size={15} fill="currentColor" />
             render time: 6ms
           </p>
         </div>

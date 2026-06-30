@@ -208,7 +208,10 @@ const InteractiveGridBackground = ({
       style={{
         width: width || "100dvw",
         height: height || "100dvh",
-        background: "linear-gradient(160deg, #f9f8f4 0%, #f1eeea 55%, #f5f3ef 100%)",
+        background: isDarkMode
+          ? "linear-gradient(160deg, #1c1c1e 0%, #1a1a1c 55%, #1e1e20 100%)"
+          : "linear-gradient(160deg, #f9f8f4 0%, #f1eeea 55%, #f5f3ef 100%)",
+        transition: "background 0.4s ease",
       }}
       {...props}
     >
@@ -223,8 +226,10 @@ const InteractiveGridBackground = ({
 
       {showFade && (
         <div
-          className="pointer-events-none absolute inset-0 bg-[#f3f0ec]"
+          className="pointer-events-none absolute inset-0"
           style={{
+            backgroundColor: isDarkMode ? "#1c1c1e" : "#f3f0ec",
+            transition: "background-color 0.4s ease",
             maskImage: `radial-gradient(ellipse at center, transparent ${Number(fadeIntensity)}%, black)`,
             WebkitMaskImage: `radial-gradient(ellipse at center, transparent ${Number(fadeIntensity)}%, black)`,
           }}
