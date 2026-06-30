@@ -1,12 +1,36 @@
 @import url("https://fonts.googleapis.com/css2?family=Georama:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
 @import "tailwindcss";
 
+/* ── Design Tokens ─────────────────────────────── */
+:root {
+  --tk-bg-desktop: #f9f8f4;
+  --tk-bg-window:  #ffffff;
+  --tk-bg-header:  #f9fafb;
+  --tk-bg-sidebar: #f9fafb;
+  --tk-bg-preview: #f3f4f6;
+  --tk-border:     #e5e7eb;
+  --tk-text-muted: #9ca3af;
+  --tk-text-body:  #374151;
+}
+
+html.dark {
+  --tk-bg-desktop: #1c1c1e;
+  --tk-bg-window:  #2c2c2e;
+  --tk-bg-header:  #3a3a3c;
+  --tk-bg-sidebar: #323234;
+  --tk-bg-preview: #1e1e20;
+  --tk-border:     rgba(255, 255, 255, 0.08);
+  --tk-text-muted: #8e8e93;
+  --tk-text-body:  #d1d5db;
+}
+
 html,
 body {
   width: 100dvw;
   overflow: hidden;
   height: 100dvh;
-  background-color: #f9f8f4;
+  background-color: var(--tk-bg-desktop);
+  transition: background-color 0.4s ease;
 }
 
 @theme {
@@ -34,7 +58,7 @@ body {
   }
 
   nav {
-    @apply flex justify-between items-center bg-blue-ink/25 backdrop-blur-xl border border-white/10 rounded-2xl fixed top-5 left-4 right-4 w-full max-w-4xl mx-auto z-50 text-white p-2 px-5 select-none;
+    @apply flex justify-between items-center bg-blue-ink/25 backdrop-blur-xl border border-white/10 rounded-2xl fixed top-10 left-4 right-4 w-full max-w-4xl mx-auto z-50 text-white p-2 px-5 select-none;
     box-shadow:
       0 4px 24px rgba(65, 95, 200, 0.18),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -100,7 +124,7 @@ body {
   }
 
   #dock {
-    @apply absolute bottom-10 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
+    @apply absolute bottom-24 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
 
     .dock-container {
       @apply bg-blue-ink/25 backdrop-blur-xl justify-between rounded-2xl p-1.5 flex items-end gap-1.5;
@@ -120,12 +144,19 @@ body {
   }
 
   #window-controls {
-    @apply flex gap-2;
+    @apply flex gap-2 items-center;
 
-    .close {
-      @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+    .close-magnet {
+      @apply flex items-center justify-center p-3 -m-3 cursor-pointer;
     }
 
+    .close {
+      @apply size-3.5 rounded-full bg-[#ff6157] transition-shadow duration-200;
+
+      .close-magnet:hover & {
+        box-shadow: 0 0 6px 3px rgba(255, 97, 87, 0.65);
+      }
+    }
   }
 
   #window-header {
@@ -694,5 +725,146 @@ body {
         }
       }
     }
+  }
+
+  /* ── Theme Toggle ──────────────────────────────────────────────────── */
+  .tt {
+    position: relative;
+    width: 56px;
+    height: 28px;
+    border-radius: 9999px;
+    padding: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: #38bdf8;
+    transition: background-color 0.5s ease;
+    flex-shrink: 0;
+
+    &.is-dark { background-color: #0f172a; }
+  }
+
+  .tt-cloud {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    pointer-events: none;
+  }
+
+  .tt-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .tt-thumb {
+    position: relative;
+    z-index: 10;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    background-color: #facc15;
+    transition: background-color 0.35s ease;
+
+    &.is-dark { background-color: #1e293b; }
+  }
+
+  .tt-icon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Surface transition (safe: only non-GSAP properties) ──────────── */
+  nav,
+  #dock .dock-container,
+  #window-header,
+  #safari,
+  #terminal,
+  #contact,
+  #resume,
+  #fileviewer,
+  #finder .sidebar,
+  #finder .content,
+  #photos,
+  #photos .sidebar {
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease;
+  }
+
+  /* ── Dark Mode overrides ───────────────────────────────────────────── */
+  html.dark nav {
+    background-color: rgba(15, 20, 60, 0.45);
+  }
+
+  html.dark #dock .dock-container {
+    background-color: rgba(15, 20, 60, 0.45);
+  }
+
+  html.dark #window-header {
+    background-color: var(--tk-bg-header);
+    border-color: var(--tk-border);
+    color: var(--tk-text-muted);
+  }
+
+  html.dark #safari,
+  html.dark #terminal,
+  html.dark #contact,
+  html.dark #resume,
+  html.dark #fileviewer {
+    background-color: var(--tk-bg-window);
+  }
+
+  html.dark #safari .search {
+    background-color: var(--tk-bg-header);
+    border-color: var(--tk-border);
+    color: var(--tk-text-body);
+  }
+
+  html.dark #safari .blog {
+    background-color: var(--tk-bg-window);
+  }
+
+  html.dark #safari .blog .content p { color: var(--tk-text-muted); }
+  html.dark #safari .blog .content h3 { color: var(--tk-text-body); }
+
+  html.dark #contact .contact-card {
+    background: rgba(58, 58, 60, 0.7);
+    border-color: var(--tk-border);
+  }
+
+  html.dark #contact .contact-card-info .contact-name { color: var(--tk-text-body); }
+
+  html.dark #contact .contact-footer {
+    background-color: var(--tk-bg-header);
+    border-color: var(--tk-border);
+  }
+
+  html.dark #finder .sidebar {
+    background-color: var(--tk-bg-sidebar);
+    border-color: var(--tk-border);
+  }
+
+  html.dark #finder .content { background-color: var(--tk-bg-window); }
+
+  html.dark #fileviewer .preview { background-color: var(--tk-bg-preview); }
+  html.dark #fileviewer .text-content p { color: var(--tk-text-body); }
+
+  html.dark #photos {
+    background-color: var(--tk-bg-window);
+  }
+
+  html.dark #photos .sidebar {
+    background-color: var(--tk-bg-sidebar);
+    border-color: var(--tk-border);
   }
 }

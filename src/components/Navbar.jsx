@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { navLinks, navIcons } from "#constants";
 import useWindowStore from "#store/window";
+import ThemeToggle from "#components/ThemeToggle";
 
 const Navbar = () => {
   const { openWindow } = useWindowStore();
@@ -40,7 +41,7 @@ const Navbar = () => {
   return (
     <nav>
       <div>
-        <img src="/images/logo.png" className="w-10 h-10 m-1" alt="apple logo" />
+        {/* <img src="/images/logo.png" className="w-10 h-10 m-1" alt="apple logo" /> */}
         <ul>
           {navLinks.map(({ id, name, type }, i) => (
             <li
@@ -54,13 +55,7 @@ const Navbar = () => {
         </ul>
       </div>
       <div>
-        <ul>
-          {navIcons.map(({ id, img }) => (
-            <li key={id}>
-              <img className="icon-hover" src={img} alt={`icon-${id}`} />
-            </li>
-          ))}
-        </ul>
+        <ThemeToggle />
         <time> {dayjs().format("ddd MMM D h:mm A")} </time>
       </div>
     </nav>
