@@ -19,18 +19,6 @@ const navLinks = [
 const navIcons = [
   {
     id: 1,
-    img: "/icons/wifi.svg",
-  },
-  {
-    id: 2,
-    img: "/icons/search.svg",
-  },
-  {
-    id: 3,
-    img: "/icons/user.svg",
-  },
-  {
-    id: 4,
     img: "/icons/mode.svg",
   },
 ];
@@ -65,12 +53,6 @@ const dockApps = [
     name: "Skills", // was "Terminal"
     icon: "terminal.png",
     canOpen: true,
-  },
-  {
-    id: "trash",
-    name: "Archive", // was "Trash"
-    icon: "trash.png",
-    canOpen: false,
   },
 ];
 
@@ -264,9 +246,10 @@ const WORK_LOCATION = {
           fileType: "txt",
           position: "top-5 left-10",
           description: [
-            "Luxrentals is a premium car rental platform.",
-            "Features include a sleek user interface, real-time availability, and secure booking.",
-            "Built with Next.js, Tailwind CSS, and Stripe integration.",
+            "Full-stack car rental platform built as a tightly integrated ASP.NET Core MVC monolith — C# controllers, Entity Framework Core ORM, SQL Server, and server-rendered Razor Views (.cshtml).",
+            "Stack: C#, .NET 10, ASP.NET Core, Entity Framework Core, SQL Server, Tailwind CSS — integrated into the .NET build pipeline, no separate frontend build step.",
+            "Booking engine enforces date-range overlap detection at the query level: a vehicle cannot be reserved if the requested window intersects any active booking in SQL Server. Three-role RBAC (Customer / Employee / Admin) with PayPal payment integration.",
+            "Onboarding gate: accounts are locked until an admin manually approves the submitted driver's license — ensuring verified-driver-only access before any booking can be placed.",
           ],
         },
         {
@@ -298,12 +281,12 @@ const WORK_LOCATION = {
         },
         {
           id: 5,
-          name: "Design.fig",
-          icon: "/images/figma.png",
+          name: "github.url",
+          icon: "/images/safari.png",
           kind: "file",
-          fileType: "fig",
-          href: "https://figma.com",
-          position: "top-60 left-20",
+          fileType: "url",
+          href: "https://github.com/mkdiraman",
+          position: "top-60 left-5",
         },
       ],
     },
@@ -325,9 +308,10 @@ const WORK_LOCATION = {
           fileType: "txt",
           position: "top-5 right-10",
           description: [
-            "TheToolVillage is a peer-to-peer tool rental marketplace.",
-            "Users can list their tools, search by location, and rent from neighbors.",
-            "Built with React, Node.js, and MongoDB.",
+            "Dutch auction marketplace for used pro tools in BC — listings open at asking price and auto-decay on a timer until a buyer purchases or the seller's hidden floor is reached. No bidding wars, no lowball DMs.",
+            "Stack: Next.js (React) frontend, Express API with Drizzle ORM on PostgreSQL, Redis for price scheduling and session cache, TurboRepo monorepo. Local infrastructure (PostgreSQL + Redis) containerized via Docker.",
+            "Monorepo decouples the Next.js frontend and Express API so each scales independently, while shared packages provide React UI primitives, design tokens, and TypeScript domain types consumed across all workspaces.",
+            "Shared @toolvillage/types enforces the same interfaces on both client and server — API contract drift is impossible. Price drops are pushed live via WebSockets; JWT + bcrypt handles auth.",
           ],
         },
         {
@@ -336,7 +320,7 @@ const WORK_LOCATION = {
           icon: "/images/safari.png",
           kind: "file",
           fileType: "url",
-          href: "https://thetoolvillage.com",
+          href: "https://thetoolvillage.ca",
           position: "top-20 left-20",
         },
         {
@@ -356,15 +340,6 @@ const WORK_LOCATION = {
           fileType: "img",
           position: "top-40 right-20",
           imageUrl: "/images/ttv2.png",
-        },
-        {
-          id: 5,
-          name: "Design.fig",
-          icon: "/images/figma.png",
-          kind: "file",
-          fileType: "fig",
-          href: "https://figma.com",
-          position: "top-60 left-5",
         },
       ],
     },
@@ -386,9 +361,10 @@ const WORK_LOCATION = {
           fileType: "txt",
           position: "top-5 left-10",
           description: [
-            "Cloud Library is a digital book management and reading platform.",
-            "Features include a beautiful book reader, progress tracking, and cloud sync.",
-            "Built using modern web technologies for a native-like reading experience.",
+            "Secure media library for uploading, browsing, and managing large files — built on AWS infrastructure to offload storage and delivery away from the Express server.",
+            "Stack: Node.js, Express.js, AWS S3, DynamoDB, Cognito. Frontend served as static files directly from the Express server — no separate frontend framework or build step.",
+            "Uploads are buffered in RAM via multer then streamed to S3; the server writes a userId + mediaId composite key to DynamoDB for per-user queries. Downloads bypass the server entirely via 15-minute pre-signed S3 URLs — files go straight from S3 to the browser.",
+            "Every request is gated by Cognito JWT verification; DynamoDB rows are scoped per userId; S3 bucket is fully private — three independent layers of access control. A mock server swaps all AWS services for in-memory stubs for offline development.",
           ],
         },
         {
@@ -420,11 +396,11 @@ const WORK_LOCATION = {
         },
         {
           id: 5,
-          name: "Design.fig",
-          icon: "/images/figma.png",
+          name: "github.url",
+          icon: "/images/safari.png",
           kind: "file",
-          fileType: "fig",
-          href: "https://figma.com",
+          fileType: "url",
+          href: "https://github.com/mkdiraman/cloudLibrary",
           position: "top-60 left-5",
         },
       ],
@@ -502,39 +478,10 @@ const RESUME_LOCATION = {
   ],
 };
 
-const TRASH_LOCATION = {
-  id: 4,
-  type: "trash",
-  name: "Trash",
-  icon: "/icons/trash.svg",
-  kind: "folder",
-  children: [
-    {
-      id: 1,
-      name: "trash1.png",
-      icon: "/images/image.png",
-      kind: "file",
-      fileType: "img",
-      position: "top-10 left-10",
-      imageUrl: "/images/trash-1.png",
-    },
-    {
-      id: 2,
-      name: "trash2.png",
-      icon: "/images/image.png",
-      kind: "file",
-      fileType: "img",
-      position: "top-40 left-80",
-      imageUrl: "/images/trash-2.png",
-    },
-  ],
-};
-
 export const locations = {
   work: WORK_LOCATION,
   about: ABOUT_LOCATION,
   resume: RESUME_LOCATION,
-  trash: TRASH_LOCATION,
 };
 
 const INITIAL_Z_INDEX = 1000;
