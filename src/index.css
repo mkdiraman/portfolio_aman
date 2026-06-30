@@ -58,6 +58,42 @@ body {
   @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
 }
 
+/* ── Fall Beam Background ───────────────────────── */
+.fall-beam-line {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+}
+
+.fall-beam-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent, var(--beam-glow-color));
+  animation: fall-beam var(--ani-duration) var(--ani-delay) linear infinite;
+}
+
+@keyframes fall-beam {
+  0% {
+    top: -160px;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* grid drifts diagonally — 40px matches the gridSize used in App.jsx */
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 40px;
+  }
+}
+
 @layer base {
   main {
     @apply w-dvw h-dvh overflow-hidden;

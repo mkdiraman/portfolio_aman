@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import FallBeamBackground from "./FallBeamBackground";
 
 const InteractiveGridBackground = ({
   gridSize = 50,
@@ -23,8 +24,8 @@ const InteractiveGridBackground = ({
 }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const [isDarkMode, setIsDarkMode] = useState(
-    () => document.documentElement.classList.contains("dark"),
+  const [isDarkMode, setIsDarkMode] = useState(() =>
+    document.documentElement.classList.contains("dark"),
   );
 
   const lineColor = isDarkMode ? darkGridColor : gridColor;
@@ -70,7 +71,8 @@ const InteractiveGridBackground = ({
       const rawX = e.clientX - rect.left;
       const rawY = e.clientY - rect.top;
 
-      if (rawX < 0 || rawY < 0 || rawX > rect.width || rawY > rect.height) return;
+      if (rawX < 0 || rawY < 0 || rawX > rect.width || rawY > rect.height)
+        return;
 
       lastMouseTimeRef.current = Date.now();
 
@@ -105,7 +107,8 @@ const InteractiveGridBackground = ({
     // Called on mount and whenever the container resizes.
     const initCanvas = () => {
       const w = width || containerRef.current?.clientWidth || window.innerWidth;
-      const h = height || containerRef.current?.clientHeight || window.innerHeight;
+      const h =
+        height || containerRef.current?.clientHeight || window.innerHeight;
       canvas.width = w;
       canvas.height = h;
 
@@ -224,8 +227,11 @@ const InteractiveGridBackground = ({
         style={{
           backgroundImage: `linear-gradient(to right, ${lineColor} 1px, transparent 1px), linear-gradient(to bottom, ${lineColor} 1px, transparent 1px)`,
           backgroundSize: `${gridSize}px ${gridSize}px`,
+          animation: "grid-drift 4s linear infinite",
         }}
       />
+
+      <FallBeamBackground lineCount={20} isDarkMode={isDarkMode} />
 
       {showFade && (
         <div
