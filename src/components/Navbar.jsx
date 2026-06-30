@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { navLinks } from "#constants";
 import useWindowStore from "#store/window";
 import ThemeToggle from "#components/ThemeToggle";
+import ColorPicker from "#components/ColorPicker";
 
 const LINK_RADIUS = 90;
 const LOGO_RADIUS = 70;
@@ -96,6 +97,7 @@ const Navbar = () => {
         </ul>
       </div>
       <div>
+        <ColorPicker />
         <ThemeToggle />
         <time>{dayjs().format("ddd MMM D h:mm A")}</time>
       </div>

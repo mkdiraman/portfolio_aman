@@ -71,7 +71,8 @@ const setupTextHover = (container, type) => {
   };
 };
 
-const ACCENT = "#415fc8"; // blue-ink brand accent
+const getAccent = () =>
+  getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#415fc8";
 const DIM = "#a8a29e"; // stone-400 — muted for non-active words
 
 // Paint both the original slot and the seamless duplicate so the snap is invisible
@@ -101,7 +102,7 @@ const LoopingSkills = ({ words }) => {
     // Seed colours for the true initial centre (item[1])
     const initCenter = centerOf(0);
     for (let j = 0; j < total; j++) paintWord(itemRefs, j, total, DIM);
-    paintWord(itemRefs, initCenter, total, ACCENT);
+    paintWord(itemRefs, initCenter, total, getAccent());
 
     // Bracket width matches the initial centre word
     if (selectorRef.current && itemRefs.current[initCenter]) {
@@ -144,7 +145,7 @@ const LoopingSkills = ({ words }) => {
       [nextCenter, nextCenter + total].forEach((i) => {
         if (itemRefs.current[i])
           gsap.to(itemRefs.current[i], {
-            color: ACCENT,
+            color: getAccent(),
             duration: 1.2,
             ease: "power2.inOut",
           });
