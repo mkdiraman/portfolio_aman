@@ -54,7 +54,7 @@ const ThemeToggle = () => {
       className="icon-hover relative flex-center w-8 h-8 outline-none"
     >
       <div ref={sunRef} className="tt-icon">
-        <Sun className="w-4 h-4 text-white/80" />
+        <Sun className="w-4 h-4 text-(--tk-nav-text)" />
       </div>
       <div ref={moonRef} className="tt-icon">
         <Moon className="w-4 h-4 fill-yellow-100/80 text-yellow-100/80" />

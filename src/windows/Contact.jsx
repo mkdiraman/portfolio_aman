@@ -42,14 +42,19 @@ const Contact = () => {
     }
   }, [isOpen]);
 
-  const isEmailContact = (contact) => contact.link?.startsWith("mailto:");
+  const isEmailContact = (contact) => Boolean(contact.emailB64);
+  const decodeEmail = (contact) => atob(contact.emailB64);
+  const getHandle = (contact) =>
+    isEmailContact(contact) ? decodeEmail(contact) : contact.handle;
+  const getLink = (contact) =>
+    isEmailContact(contact) ? `mailto:${decodeEmail(contact)}` : contact.link;
 
   const handleEmailCopy = (e, contact) => {
     if (!isEmailContact(contact)) return;
     e.preventDefault();
     if (!navigator.clipboard) return;
     navigator.clipboard
-      .writeText(contact.handle)
+      .writeText(decodeEmail(contact))
       .then(() => {
         setCopiedId(contact.id);
         setTimeout(() => setCopiedId(null), 2000);
@@ -99,7 +104,7 @@ const Contact = () => {
             )}
           >
             <a
-              href={contact.link}
+              href={getLink(contact)}
               target={isEmailContact(contact) ? "_self" : "_blank"}
               rel={isEmailContact(contact) ? undefined : "noopener noreferrer"}
               className="contact-card"
@@ -120,7 +125,7 @@ const Contact = () => {
                       Copied!
                     </span>
                   ) : (
-                    contact.handle
+                    getHandle(contact)
                   )}
                 </p>
               </div>

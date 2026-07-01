@@ -107,7 +107,14 @@ const ColorPicker = () => {
         data-active={open}
         aria-label="Customize accent color"
       >
-        <Palette size={16} className={open ? "text-white" : "text-white/80"} />
+        <Palette
+          size={16}
+          className={
+            open
+              ? "text-[var(--tk-nav-text)]"
+              : "text-[var(--tk-nav-text-muted)]"
+          }
+        />
       </button>
     </div>
   );

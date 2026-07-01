@@ -7,9 +7,19 @@ import useWindowStore from "#store/window";
 
 const Dock = () => {
   const dockRef = useRef(null);
+  const sectionRef = useRef(null);
   const { openWindow, closeWindow, windows } = useWindowStore();
 
   useGSAP(() => {
+    // Initial-load reveal — rises in from below, after the nav drops in.
+    if (sectionRef.current) {
+      gsap.fromTo(
+        sectionRef.current,
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.7, delay: 0.25, ease: "power3.out" },
+      );
+    }
+
     const dock = dockRef.current;
     if (!dock) return () => {};
 
@@ -74,7 +84,7 @@ const Dock = () => {
   };
 
   return (
-    <section id="dock">
+    <section id="dock" ref={sectionRef}>
       <div ref={dockRef} className="dock-container">
         {dockApps.map(({ id, name, icon, canOpen }) => (
           <div key={id} className="relative flex justify-center">
