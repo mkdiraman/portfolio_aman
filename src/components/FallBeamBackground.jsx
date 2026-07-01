@@ -11,7 +11,7 @@ const FallBeamBackground = ({ lineCount = 15, isDarkMode = false }) => {
 
     const glowColor = isDarkMode
       ? "color-mix(in srgb, var(--accent) 95%, transparent)"
-      : "color-mix(in srgb, var(--accent) 22%, transparent)";
+      : "color-mix(in srgb, var(--accent) 30%, transparent)";
 
     for (let i = 1; i <= lineCount; i++) {
       const line = document.createElement("div");
@@ -24,7 +24,9 @@ const FallBeamBackground = ({ lineCount = 15, isDarkMode = false }) => {
     }
 
     return () => {
-      container.querySelectorAll(".fall-beam-line").forEach((el) => el.remove());
+      container
+        .querySelectorAll(".fall-beam-line")
+        .forEach((el) => el.remove());
     };
   }, [lineCount, isDarkMode]);
 

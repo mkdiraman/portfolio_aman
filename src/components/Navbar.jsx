@@ -81,7 +81,7 @@ const Navbar = () => {
     <nav ref={navRef}>
       <div>
         <div ref={logoRef} className="nav-logo-wrap" onClick={() => window.location.reload()}>
-          <img src="/images/hd_logo.png" className="nav-logo" alt="logo" />
+          <img src="/images/hd_logo.webp" className="nav-logo" alt="logo" />
         </div>
         <ul>
           {navLinks.map(({ id, name, type }, i) => (

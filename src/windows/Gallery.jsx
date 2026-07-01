@@ -333,7 +333,12 @@ const Gallery = () => {
                       ref={(el) => (imgRefs.current[i] = el)}
                       className="gallery-slide-img"
                     >
-                      <img src={img.url} alt={img.title} draggable={false} />
+                      <img
+                        src={img.url}
+                        alt={img.title}
+                        draggable={false}
+                        decoding="async"
+                      />
                     </div>
                     <div className="gallery-slide-info">
                       <h4>{img.title}</h4>

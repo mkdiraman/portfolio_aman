@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Palette } from "lucide-react";
+import { Palette, Pipette } from "lucide-react";
 import useThemeStore, { ACCENT_PRESETS } from "#store/theme";
 
 const ColorPicker = () => {
@@ -90,6 +90,7 @@ const ColorPicker = () => {
           }}
           title="Custom color"
         >
+          <Pipette className="color-ball-custom-icon" />
           <input
             type="color"
             value={accent}
@@ -102,11 +103,11 @@ const ColorPicker = () => {
       {/* Palette trigger */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="icon-hover"
+        className="icon-hover flex-center w-8 h-8"
         data-active={open}
         aria-label="Customize accent color"
       >
-        <Palette size={15} className={open ? "text-white" : "text-white/80"} />
+        <Palette size={16} className={open ? "text-white" : "text-white/80"} />
       </button>
     </div>
   );
