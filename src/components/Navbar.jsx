@@ -80,7 +80,7 @@ const Navbar = () => {
   return (
     <nav ref={navRef}>
       <div>
-        <div ref={logoRef} className="nav-logo-wrap">
+        <div ref={logoRef} className="nav-logo-wrap" onClick={() => window.location.reload()}>
           <img src="/images/hd_logo.png" className="nav-logo" alt="logo" />
         </div>
         <ul>

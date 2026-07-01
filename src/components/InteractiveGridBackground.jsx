@@ -237,7 +237,7 @@ const InteractiveGridBackground = ({
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            backgroundColor: isDarkMode ? "#1c1c1e" : "#f3f0ec",
+            backgroundColor: isDarkMode ? "#1c1c1e" : "#FCFCFC",
             transition: "background-color 0.4s ease",
             maskImage: `radial-gradient(ellipse at center, transparent ${Number(fadeIntensity)}%, black)`,
             WebkitMaskImage: `radial-gradient(ellipse at center, transparent ${Number(fadeIntensity)}%, black)`,

@@ -97,7 +97,7 @@ body {
     background-position: 0 0;
   }
   to {
-    background-position: 0 40px;
+    background-position: 0 160px;
   }
 }
 
@@ -168,7 +168,7 @@ body {
   }
 
   .icon-hover {
-    @apply p-1.5 rounded-xl cursor-default transition-all duration-200;
+    @apply p-1.5 rounded-xl cursor-pointer transition-all duration-200;
 
     &:hover {
       background: rgba(255, 255, 255, 0.12);
@@ -180,6 +180,14 @@ body {
 
     &:active {
       scale: 0.9;
+    }
+
+    &[data-active="true"] {
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 0 16px color-mix(in srgb, var(--accent) 32%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      scale: 1.05;
     }
   }
 
@@ -629,12 +637,12 @@ body {
       }
 
       .contact-icon {
-        @apply w-18 h-18 rounded-2xl flex-center shrink-0 overflow-hidden p-2.5 shadow-sm;
+        @apply w-18 h-18 rounded-2xl shrink-0 overflow-hidden shadow-sm;
         background-color: var(--tk-icon-bg);
         transition: background-color 0.4s ease;
 
         img {
-          @apply w-full h-full object-contain;
+          @apply w-full h-full object-cover object-center;
         }
       }
 

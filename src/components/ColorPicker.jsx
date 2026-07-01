@@ -103,9 +103,10 @@ const ColorPicker = () => {
       <button
         onClick={() => setOpen((v) => !v)}
         className="icon-hover"
+        data-active={open}
         aria-label="Customize accent color"
       >
-        <Palette size={15} className="text-white/80" />
+        <Palette size={15} className={open ? "text-white" : "text-white/80"} />
       </button>
     </div>
   );

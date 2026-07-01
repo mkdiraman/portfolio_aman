@@ -24,7 +24,7 @@ const renderText = (
       className={className}
       style={{ fontVariationSettings: `"wght" ${baseWeight}` }}
     >
-      {char === " " ? " " : char}
+      {char === " " ? " " : char}
     </span>
   ));
 };
@@ -75,14 +75,12 @@ const getAccent = () =>
   getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#415fc8";
 const DIM = "#a8a29e"; // stone-400 — muted for non-active words
 
-// Paint both the original slot and the seamless duplicate so the snap is invisible
 const paintWord = (refs, origIdx, total, color) => {
   [origIdx, origIdx + total].forEach((i) => {
     if (refs.current[i]) gsap.set(refs.current[i], { color });
   });
 };
 
-// Looping skills subtitle — GSAP port of the LoopingWords reference (no Framer Motion)
 const LoopingSkills = ({ words }) => {
   const listRef = useRef(null);
   const itemRefs = useRef([]);
@@ -94,17 +92,12 @@ const LoopingSkills = ({ words }) => {
   useEffect(() => {
     const itemH = itemRefs.current[0]?.offsetHeight ?? 36;
 
-    // At y=0 the ul top-aligns so item[1] sits at the visual centre
-    // (container = 3 items tall; centre slot = index 1). centerOf(idx) tracks
-    // which original word is in the centre after scrolling by idx steps.
     const centerOf = (i) => (i + 1) % total;
 
-    // Seed colours for the true initial centre (item[1])
     const initCenter = centerOf(0);
     for (let j = 0; j < total; j++) paintWord(itemRefs, j, total, DIM);
     paintWord(itemRefs, initCenter, total, getAccent());
 
-    // Bracket width matches the initial centre word
     if (selectorRef.current && itemRefs.current[initCenter]) {
       gsap.set(selectorRef.current, {
         width: itemRefs.current[initCenter].offsetWidth,
@@ -114,8 +107,6 @@ const LoopingSkills = ({ words }) => {
     let idx = 0;
 
     const id = setInterval(() => {
-      // Reset at the start of the tick after a full cycle — reliable even when
-      // the tab is hidden and GSAP pauses, causing onComplete to fire late.
       if (idx >= total) {
         gsap.killTweensOf(listRef.current, "y");
         gsap.set(listRef.current, { y: 0 });
@@ -132,8 +123,6 @@ const LoopingSkills = ({ words }) => {
         ease: "power2.inOut",
       });
 
-      // Color shares duration + ease with the scroll so the arriving word
-      // hits full accent exactly when it crosses the centre line.
       [prevCenter, prevCenter + total].forEach((i) => {
         if (itemRefs.current[i])
           gsap.to(itemRefs.current[i], {
@@ -162,7 +151,7 @@ const LoopingSkills = ({ words }) => {
     }, 2200);
 
     return () => clearInterval(id);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- total is constant (SKILLS.length)
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex items-center justify-center mt-5">
@@ -227,6 +216,10 @@ const TITLE_CLASS_DARK =
 
 const Welcome = () => {
   const titleRef = useRef(null);
+  const floatRef = useRef(null);
+  const subtitleRef = useRef(null);
+  const parallaxReady = useRef(false);
+
   const [isDarkMode, setIsDarkMode] = useState(
     () => document.documentElement.classList.contains("dark"),
   );
@@ -244,16 +237,75 @@ const Welcome = () => {
 
   useGSAP(() => {
     const titleCleanUp = setupTextHover(titleRef.current, "title");
-    return () => titleCleanUp();
+
+    // Entrance: stagger title then subtitle up from below
+    gsap.set([titleRef.current, subtitleRef.current], { opacity: 0, y: 36 });
+    gsap.to([titleRef.current, subtitleRef.current], {
+      opacity: 1,
+      y: 0,
+      duration: 1.1,
+      stagger: 0.2,
+      ease: "power3.out",
+      delay: 0.15,
+      onComplete: () => { parallaxReady.current = true; },
+    });
+
+    // Continuous gentle float on the wrapper — starts after entrance
+    gsap.to(floatRef.current, {
+      y: -16,
+      duration: 4,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+      delay: 1.4,
+    });
+
+    // Mouse parallax — title drifts opposite the cursor, subtitle drifts with it
+    const titleXTo = gsap.quickTo(titleRef.current, "x", { duration: 1.6, ease: "power3.out" });
+    const titleYTo = gsap.quickTo(titleRef.current, "y", { duration: 1.6, ease: "power3.out" });
+    const subXTo   = gsap.quickTo(subtitleRef.current, "x", { duration: 1.1, ease: "power3.out" });
+    const subYTo   = gsap.quickTo(subtitleRef.current, "y", { duration: 1.1, ease: "power3.out" });
+
+    const onMouseMove = (e) => {
+      if (!parallaxReady.current) return;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx; // –1 → 1
+      const dy = (e.clientY - cy) / cy;
+
+      titleXTo(dx * -14);
+      titleYTo(dy * -8);
+      subXTo(dx * 20);
+      subYTo(dy * 12);
+    };
+
+    const onMouseLeave = () => {
+      if (!parallaxReady.current) return;
+      titleXTo(0); titleYTo(0);
+      subXTo(0);   subYTo(0);
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseleave", onMouseLeave);
+
+    return () => {
+      titleCleanUp();
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseleave", onMouseLeave);
+    };
   }, []);
 
   return (
     <section id="welcome">
-      <h1 ref={titleRef}>
-        {renderText("Aman", isDarkMode ? TITLE_CLASS_DARK : TITLE_CLASS_LIGHT)}
-      </h1>
-
-      <LoopingSkills words={SKILLS} />
+      {/* floatRef wrapper bobs up/down; children parallax independently */}
+      <div ref={floatRef} className="flex flex-col items-center">
+        <h1 ref={titleRef}>
+          {renderText("Aman", isDarkMode ? TITLE_CLASS_DARK : TITLE_CLASS_LIGHT)}
+        </h1>
+        <div ref={subtitleRef}>
+          <LoopingSkills words={SKILLS} />
+        </div>
+      </div>
 
       <div className="small-screen">
         <p>

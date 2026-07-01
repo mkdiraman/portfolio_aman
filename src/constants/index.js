@@ -100,6 +100,13 @@ const contacts = [
     icon: "/contact_icons/google_mail.webp",
     link: "mailto:amn.s.dev@gmail.com",
   },
+  {
+    id: 5,
+    name: "Instagram",
+    handle: "@amanswizz",
+    icon: "/images/insta.png",
+    link: "https://www.instagram.com/amanswizz/",
+  },
 ];
 
 export { navLinks, dockApps, techStack, contacts };
