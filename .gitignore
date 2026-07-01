@@ -27,7 +27,7 @@ CLAUDE.md
 *.sw?
 
 # Internal design docs
-public
+
 
 # TurboRepo
 .turbo
