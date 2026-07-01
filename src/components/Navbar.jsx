@@ -39,6 +39,13 @@ const Navbar = () => {
     const nav = navRef.current;
     if (!nav) return;
 
+    // Initial-load reveal — drops in from above, right after the backdrop fade.
+    gsap.fromTo(
+      nav,
+      { opacity: 0, y: -40 },
+      { opacity: 1, y: 0, duration: 0.7, delay: 0.1, ease: "power3.out" },
+    );
+
     const items = linkRefs.current.filter(Boolean);
 
     // One quickTo pair per nav link

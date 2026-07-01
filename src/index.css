@@ -394,7 +394,7 @@ body {
     }
 
     .small-screen {
-      @apply sm:hidden m-7 bg-red-300/20 backdrop-blur-lg p-3 rounded-md absolute top-10;
+      @apply sm:hidden m-7 bg-red-300/20 backdrop-blur-lg p-3 rounded-md absolute top-40;
 
       p {
         @apply flex-1 text-[16px] text-center font-roboto text-gray-400;

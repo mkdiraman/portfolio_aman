@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
 import FallBeamBackground from "./FallBeamBackground";
 
 const InteractiveGridBackground = ({
@@ -29,6 +31,17 @@ const InteractiveGridBackground = ({
   );
 
   const lineColor = isDarkMode ? darkGridColor : gridColor;
+
+  // Initial-load reveal — the desktop backdrop fades in first, then the
+  // nav/dock/welcome entrances (see Navbar.jsx, Dock.jsx, Welcome.jsx) stagger in.
+  useGSAP(() => {
+    if (!containerRef.current) return;
+    gsap.fromTo(
+      containerRef.current,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.6, ease: "power2.out" },
+    );
+  }, []);
 
   const trailRef = useRef([]);
   const idleTargetsRef = useRef([]);
