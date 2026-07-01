@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import FallBeamBackground from "./FallBeamBackground";
 
 const InteractiveGridBackground = ({
   gridSize = 50,
@@ -17,19 +18,22 @@ const InteractiveGridBackground = ({
   fadeIntensity = 20,
   idleRandomCount = 5,
   className,
-  // dangerouslySetInnerHTML intentionally excluded from the spread
-  dangerouslySetInnerHTML: _,
+  // eslint-disable-next-line no-unused-vars
+  dangerouslySetInnerHTML: _dangerouslySetInnerHTML,
   ...props
 }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
 
   const lineColor = isDarkMode ? darkGridColor : gridColor;
 
   const trailRef = useRef([]);
   const idleTargetsRef = useRef([]);
   const idlePositionsRef = useRef([]);
+  // eslint-disable-next-line react-hooks/purity
   const lastMouseTimeRef = useRef(Date.now());
 
   // Narrow the observer to class-attribute changes only so spurious attribute
@@ -67,7 +71,8 @@ const InteractiveGridBackground = ({
       const rawX = e.clientX - rect.left;
       const rawY = e.clientY - rect.top;
 
-      if (rawX < 0 || rawY < 0 || rawX > rect.width || rawY > rect.height) return;
+      if (rawX < 0 || rawY < 0 || rawX > rect.width || rawY > rect.height)
+        return;
 
       lastMouseTimeRef.current = Date.now();
 
@@ -102,7 +107,8 @@ const InteractiveGridBackground = ({
     // Called on mount and whenever the container resizes.
     const initCanvas = () => {
       const w = width || containerRef.current?.clientWidth || window.innerWidth;
-      const h = height || containerRef.current?.clientHeight || window.innerHeight;
+      const h =
+        height || containerRef.current?.clientHeight || window.innerHeight;
       canvas.width = w;
       canvas.height = h;
 
@@ -208,7 +214,10 @@ const InteractiveGridBackground = ({
       style={{
         width: width || "100dvw",
         height: height || "100dvh",
-        background: "linear-gradient(160deg, #f9f8f4 0%, #f1eeea 55%, #f5f3ef 100%)",
+        background: isDarkMode
+          ? "linear-gradient(160deg, #1c1c1e 0%, #1a1a1c 55%, #1e1e20 100%)"
+          : "linear-gradient(160deg, #f9f8f4 0%, #f1eeea 55%, #f5f3ef 100%)",
+        transition: "background 0.4s ease",
       }}
       {...props}
     >
@@ -218,13 +227,18 @@ const InteractiveGridBackground = ({
         style={{
           backgroundImage: `linear-gradient(to right, ${lineColor} 1px, transparent 1px), linear-gradient(to bottom, ${lineColor} 1px, transparent 1px)`,
           backgroundSize: `${gridSize}px ${gridSize}px`,
+          animation: "grid-drift 4s linear infinite",
         }}
       />
 
+      <FallBeamBackground lineCount={20} isDarkMode={isDarkMode} />
+
       {showFade && (
         <div
-          className="pointer-events-none absolute inset-0 bg-[#f3f0ec]"
+          className="pointer-events-none absolute inset-0"
           style={{
+            backgroundColor: isDarkMode ? "#1c1c1e" : "#FCFCFC",
+            transition: "background-color 0.4s ease",
             maskImage: `radial-gradient(ellipse at center, transparent ${Number(fadeIntensity)}%, black)`,
             WebkitMaskImage: `radial-gradient(ellipse at center, transparent ${Number(fadeIntensity)}%, black)`,
           }}

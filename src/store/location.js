@@ -12,10 +12,6 @@ const useLocationStore = create(
       set((state) => {
         state.activeLocation = location;
       }),
-    resetActiveLocation: () =>
-      set((state) => {
-        state.activeLocation = DEFAULT_LOCATION;
-      }),
   })),
 );
 
