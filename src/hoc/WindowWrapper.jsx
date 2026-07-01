@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import useWindowStore from "#store/window";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -9,6 +9,11 @@ const WindowWrapper = (Component, windowKey) => {
     const { focusWindow, windows } = useWindowStore();
     const { isOpen, zIndex } = windows[windowKey];
     const ref = useRef(null);
+    // Mount the window's content lazily, only once it has actually been
+    // opened — closed windows previously stayed mounted (just display:none),
+    // which leaked content like Resume's PDF text layer into the DOM for
+    // scrapers before the user ever opened the window.
+    const [everOpened, setEverOpened] = useState(isOpen);
 
     useGSAP(() => {
       const element = ref.current;
@@ -37,11 +42,12 @@ const WindowWrapper = (Component, windowKey) => {
       const element = ref.current;
       if (!element) return;
 
+      if (isOpen) setEverOpened(true);
       element.style.display = isOpen ? "block" : "none";
     }, [isOpen]);
     return (
       <section id={windowKey} ref={ref} style={{ zIndex }} className="absolute">
-        <Component {...props} />
+        {everOpened && <Component {...props} />}
       </section>
     );
   };

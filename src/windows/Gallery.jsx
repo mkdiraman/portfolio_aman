@@ -249,13 +249,12 @@ const Gallery = () => {
   return (
     <>
       {view === "categories" && (
-        <div
-          ref={categoriesRef}
-          className="flex flex-col h-[520px] bg-gradient-to-br from-[#0d0d14] to-gray-900"
-        >
-          <div className="flex items-center justify-between px-4 py-3 bg-white/[0.04] border-b border-white/[0.07]">
+        <div ref={categoriesRef} className="gallery-categories-panel">
+          <div className="gallery-categories-header">
             <WindowControls target="gallery" />
-            <h2 className="text-[13px] font-semibold text-white/70">Gallery</h2>
+            <h2 className="text-[13px] font-semibold text-[var(--tk-nav-text-muted)]">
+              Gallery
+            </h2>
             <span />
           </div>
 
@@ -266,7 +265,7 @@ const Gallery = () => {
                 className="gallery-cat-card"
                 onClick={() => openCategory(cat)}
               >
-                {/* Ken Burns animated cover photo */}
+             
                 <div
                   className="gallery-cat-bg"
                   style={{

@@ -96,9 +96,10 @@ const contacts = [
   {
     id: 4,
     name: "Email",
-    handle: "amn.s.dev@gmail.com",
     icon: "/contact_icons/google_mail.webp",
-    link: "mailto:amn.s.dev@gmail.com",
+    // Base64-encoded to keep the plaintext address out of the source/bundle
+    // text so regex-based scraper bots can't harvest it. Decoded at render.
+    emailB64: "YW1uLnMuZGV2QGdtYWlsLmNvbQ==",
   },
   {
     id: 5,

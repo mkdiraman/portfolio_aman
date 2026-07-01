@@ -18,6 +18,12 @@
   /* accent-derived semantic tokens */
   --tk-accent-subtle: color-mix(in srgb, var(--accent) 12%, white);
   --tk-accent-text: color-mix(in srgb, var(--accent) 82%, #0a0a0a);
+  /* Nav sits on a translucent accent-tinted glass panel (not --tk-bg-*),
+     so it gets its own contrast-checked text tokens per theme. */
+  --tk-nav-text: #1c2130;
+  --tk-nav-text-muted: rgba(28, 33, 48, 0.68);
+  --tk-gallery-panel-from: #fcfcfe;
+  --tk-gallery-panel-to: color-mix(in srgb, var(--accent) 55%, white);
 }
 
 html.dark {
@@ -35,6 +41,10 @@ html.dark {
   /* accent-derived semantic tokens */
   --tk-accent-subtle: color-mix(in srgb, var(--accent) 22%, transparent);
   --tk-accent-text: color-mix(in srgb, var(--accent) 62%, white);
+  --tk-nav-text: #ffffff;
+  --tk-nav-text-muted: rgba(255, 255, 255, 0.68);
+  --tk-gallery-panel-from: #0d0d14;
+  --tk-gallery-panel-to: #1f2430;
 }
 
 html,
@@ -107,7 +117,8 @@ body {
   }
 
   nav {
-    @apply flex justify-between items-center bg-blue-ink/25 backdrop-blur-xl border border-white/10 rounded-2xl fixed top-10 left-4 right-4 w-full max-w-4xl mx-auto z-50 text-white p-2 px-5 select-none;
+    @apply flex justify-between items-center bg-blue-ink/25 backdrop-blur-xl border border-white/10 rounded-2xl fixed top-10 left-4 right-4 w-full max-w-4xl mx-auto z-50 p-2 px-5 select-none;
+    color: var(--tk-nav-text);
     box-shadow:
       0 4px 24px color-mix(in srgb, var(--accent) 18%, transparent),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -141,10 +152,11 @@ body {
     }
 
     .nav-pill {
-      @apply block px-3 py-1.5 rounded-full text-sm font-medium text-white/60 transition-all duration-200 select-none;
+      @apply block px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 select-none;
+      color: var(--tk-nav-text-muted);
 
       &:hover {
-        @apply text-white;
+        color: var(--tk-nav-text);
         background: rgba(255, 255, 255, 0.1);
         box-shadow:
           0 0 14px color-mix(in srgb, var(--accent) 22%, transparent),
@@ -157,7 +169,8 @@ body {
     }
 
     time {
-      @apply text-sm font-medium text-white/70;
+      @apply text-sm font-medium;
+      color: var(--tk-nav-text-muted);
     }
   }
 }
@@ -784,6 +797,23 @@ body {
   #gallery {
     @apply absolute top-16 left-[12%] rounded-xl overflow-hidden shadow-2xl;
     width: 900px;
+
+    /* Album picker screen — themed, unlike the carousel's photo-viewer
+       chrome below which intentionally stays dark regardless of theme. */
+    .gallery-categories-panel {
+      @apply flex flex-col h-[520px];
+      background: linear-gradient(
+        to bottom right,
+        var(--tk-gallery-panel-from),
+        var(--tk-gallery-panel-to)
+      );
+    }
+
+    .gallery-categories-header {
+      @apply flex items-center justify-between px-4 py-3 border-b;
+      background: color-mix(in srgb, var(--tk-nav-text) 4%, transparent);
+      border-color: color-mix(in srgb, var(--tk-nav-text) 7%, transparent);
+    }
 
     /* Category cards */
     .gallery-cat-card {
