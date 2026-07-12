@@ -1,8 +1,9 @@
 import Navbar from "#components/Navbar";
 import Welcome from "#components/Welcome";
 import Dock from "#components/Dock";
+import MobileHomeScreen from "#components/MobileHomeScreen";
 import InteractiveGridBackground from "#components/InteractiveGridBackground";
-import { Terminal, Resume, Finder, FileViewer, Gallery, Contact } from "#windows";
+import { Terminal, Resume, Finder, FileViewer, Gallery, Contact, MobileFiles, MobileSettings } from "#windows";
 import { Draggable } from "gsap/Draggable";
 import { gsap } from "gsap";
 import useThemeStore from "#store/theme";
@@ -35,15 +36,22 @@ const App = () => {
       fadeIntensity={30}
       idleRandomCount={4}
     >
-      <Navbar />
-      <Welcome />
-      <Dock />
-      <Terminal />
+      <div className="hidden sm:contents">
+        <Navbar />
+        <Welcome />
+        <Dock />
+        <Terminal />
+        <Finder />
+        <FileViewer />
+      </div>
+      <div className="sm:hidden">
+        <MobileHomeScreen />
+      </div>
       <Resume />
-      <Finder />
-      <FileViewer />
       <Gallery />
       <Contact />
+      <MobileFiles />
+      <MobileSettings />
     </InteractiveGridBackground>
   );
 };

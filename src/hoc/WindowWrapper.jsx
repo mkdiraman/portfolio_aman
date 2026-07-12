@@ -19,7 +19,10 @@ const WindowWrapper = (Component, windowKey) => {
       const element = ref.current;
       if (!element || !isOpen) return;
 
-      element.style.display = "block";
+      // Clear (not force "block") — some windows (e.g. #files, #settings)
+      // need to be display:flex per their own CSS; forcing "block" inline
+      // would permanently win over that since inline styles beat stylesheets.
+      element.style.display = "";
       gsap.fromTo(
         element,
         { scale: 0.8, opacity: 0, y: 40 },
@@ -29,13 +32,51 @@ const WindowWrapper = (Component, windowKey) => {
 
     useGSAP(() => {
       const element = ref.current;
-      if(!element) return;
+      if (!element) return;
 
-      const [instance]=Draggable.create(element, {
-        onPress: ()=> focusWindow(windowKey)
-      })
-      return () => instance.kill();
-      
+      // Below `sm`, windows render full-screen (see index.css) — dragging a
+      // full-screen sheet around by touch is a bad interaction, so we skip
+      // Draggable there and keep only tap-to-focus. This has to stay in sync
+      // with the viewport (not just checked once at mount): resizing across
+      // the breakpoint — e.g. rotating a device or toggling emulation without
+      // a full reload — must tear down a stale Draggable instance, since
+      // Draggable calls preventDefault() on press and would otherwise keep
+      // blocking native touch-scroll inside the window even after switching
+      // to the full-screen mobile layout.
+      const mql = window.matchMedia("(min-width: 640px)");
+      let dragInstance = null;
+      let onPress = null;
+
+      const teardown = () => {
+        if (dragInstance) {
+          dragInstance.kill();
+          dragInstance = null;
+        }
+        if (onPress) {
+          element.removeEventListener("pointerdown", onPress);
+          onPress = null;
+        }
+      };
+
+      const setup = () => {
+        teardown();
+        if (mql.matches) {
+          [dragInstance] = Draggable.create(element, {
+            onPress: () => focusWindow(windowKey),
+          });
+        } else {
+          onPress = () => focusWindow(windowKey);
+          element.addEventListener("pointerdown", onPress);
+        }
+      };
+
+      setup();
+      mql.addEventListener("change", setup);
+
+      return () => {
+        mql.removeEventListener("change", setup);
+        teardown();
+      };
     }, []);
 
     useLayoutEffect(() => {
@@ -43,7 +84,9 @@ const WindowWrapper = (Component, windowKey) => {
       if (!element) return;
 
       if (isOpen) setEverOpened(true);
-      element.style.display = isOpen ? "block" : "none";
+      // Same reasoning as above: clear the inline override when open instead
+      // of forcing "block", so each window's own CSS display value applies.
+      element.style.display = isOpen ? "" : "none";
     }, [isOpen]);
     return (
       <section id={windowKey} ref={ref} style={{ zIndex }} className="absolute">
