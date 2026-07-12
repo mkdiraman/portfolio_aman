@@ -1,5 +1,6 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
+import { ChevronLeft } from "lucide-react";
 import useWindowStore from "#store/window";
 
 const WindowControls = ({ target }) => {
@@ -40,9 +41,18 @@ const WindowControls = ({ target }) => {
 
   return (
     <div id="window-controls">
-      <div ref={magnetRef} className="close-magnet">
+      <div ref={magnetRef} className="close-magnet max-sm:hidden">
         <div ref={dotRef} className="close" onClick={() => closeWindow(target)} />
       </div>
+      <button
+        type="button"
+        className="mobile-back"
+        aria-label="Back"
+        onClick={() => closeWindow(target)}
+      >
+        <ChevronLeft size={20} />
+        Back
+      </button>
     </div>
   );
 };

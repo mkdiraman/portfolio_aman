@@ -258,7 +258,7 @@ const Gallery = () => {
             <span />
           </div>
 
-          <div className="flex-1 flex items-center justify-center gap-5 px-8 py-6">
+          <div className="flex-1 flex items-center justify-center gap-5 px-8 py-6 max-sm:flex-col max-sm:justify-start max-sm:overflow-y-auto max-sm:px-4 max-sm:py-4">
             {categories.map((cat, i) => (
               <div
                 key={cat.id}
@@ -296,7 +296,7 @@ const Gallery = () => {
       )}
 
       {view === "carousel" && activeCategory && (
-        <div ref={carouselRef} className="relative h-[520px] overflow-hidden">
+        <div ref={carouselRef} className="relative h-[520px] max-sm:h-full overflow-hidden">
           {/* Blurred ambient background layers */}
           <div ref={bgARef} className="gallery-bg" />
           <div ref={bgBRef} className="gallery-bg" />

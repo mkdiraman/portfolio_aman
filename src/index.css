@@ -139,7 +139,10 @@ body {
       @apply w-6 h-6 transition-all duration-200;
 
       .nav-logo-wrap:hover & {
-        filter: brightness(1.3) drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+        filter: brightness(1.3)
+          drop-shadow(
+            0 0 6px color-mix(in srgb, var(--accent) 55%, transparent)
+          );
       }
     }
 
@@ -427,6 +430,176 @@ body {
     }
   }
 
+  #mobile-home {
+    @apply absolute inset-0 flex flex-col select-none;
+
+    .mobile-status-bar {
+      @apply flex items-center justify-between px-6 pt-3 pb-1 text-[13px] font-semibold;
+      color: var(--tk-text-heading);
+    }
+
+    .mobile-status-icons {
+      @apply flex items-center gap-1.5;
+    }
+
+    /* Reuses the same name + looping-skills tagline as the desktop Welcome
+       hero (see LoopingSkills.jsx / constants.skills), scaled down as a
+       home-screen widget instead of a full-page title. */
+    .mobile-hero {
+      @apply flex flex-col items-center pt-10 pb-2 select-none;
+
+      h1 {
+        @apply text-5xl italic font-georama bg-clip-text text-transparent antialiased;
+        background-image: linear-gradient(
+          to bottom,
+          var(--tk-text-heading),
+          var(--tk-text-muted)
+        );
+      }
+    }
+
+    .mobile-app-grid {
+      @apply grid grid-cols-4 gap-x-4 gap-y-5 px-6 pt-4;
+    }
+
+    .mobile-app {
+      @apply flex flex-col items-center gap-1.5 cursor-pointer active:scale-90 transition-transform duration-150;
+    }
+
+    .mobile-app-icon {
+      @apply flex-center size-14;
+
+      img {
+        @apply size-full object-cover object-center;
+      }
+    }
+
+    .mobile-app-icon--settings {
+      @apply rounded-2xl shadow-md bg-[#8e8e93] text-white;
+    }
+
+    .mobile-app-label {
+      @apply text-[11px] font-medium;
+      color: var(--tk-text-heading);
+    }
+
+    .mobile-dock {
+      @apply mt-auto bg-blue-ink/25 backdrop-blur-xl border border-white/10 rounded-3xl mx-4 mb-4 p-2.5 flex items-center justify-evenly;
+      box-shadow:
+        0 4px 24px color-mix(in srgb, var(--accent) 18%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-dock-icon {
+      @apply size-14 rounded-2xl overflow-hidden cursor-pointer active:scale-90 transition-transform duration-150;
+
+      img {
+        @apply size-full object-cover;
+      }
+    }
+  }
+
+  /* ── Shared mobile screen nav bar (back button + title) ─────────────── */
+  .mobile-nav-bar {
+    @apply relative flex items-center justify-center px-2 py-3 border-b select-none;
+    background-color: var(--tk-bg-header);
+    border-color: var(--tk-border);
+
+    h2 {
+      @apply text-[15px] font-semibold;
+      color: var(--tk-text-heading);
+    }
+
+    .mobile-nav-back {
+      @apply absolute left-1 flex items-center gap-0.5 py-1 pl-1 pr-2 text-[15px] font-medium cursor-pointer;
+      color: var(--color-blue-ink);
+    }
+
+    .mobile-nav-spacer {
+      @apply w-10;
+    }
+  }
+
+  /* ── Mobile Files screen (WindowWrapper renders <section id="files">,
+     so this targets that section directly — same pattern as #contact
+     etc. — rather than nesting another positioned element inside it) ── */
+  #files {
+    @apply absolute inset-0 w-dvw h-dvh flex flex-col;
+    background-color: var(--tk-bg-window);
+
+    .mobile-files-list {
+      @apply flex-1 min-h-0 overflow-y-auto p-4 space-y-2;
+    }
+
+    .mobile-files-item {
+      @apply flex items-center gap-3 p-3 rounded-xl cursor-pointer;
+      background-color: var(--tk-bg-header);
+
+      img {
+        @apply w-10 h-10 object-contain;
+      }
+
+      span {
+        @apply text-sm font-medium;
+        color: var(--tk-text-heading);
+      }
+    }
+
+    .mobile-files-detail {
+      @apply flex-1 min-h-0 overflow-y-auto p-4 space-y-4;
+    }
+
+    .mobile-files-readme p {
+      @apply text-sm leading-relaxed mb-3;
+      color: var(--tk-text-body);
+    }
+
+    .mobile-files-image {
+      @apply w-full rounded-xl object-cover shadow-md;
+    }
+
+    .mobile-files-link {
+      @apply flex items-center gap-2 p-3 rounded-xl text-sm font-medium;
+      background-color: var(--tk-bg-header);
+      color: var(--color-blue-ink);
+    }
+  }
+
+  /* ── Mobile Settings screen (same #<windowKey> pattern as #files) ───── */
+  #settings {
+    @apply absolute inset-0 w-dvw h-dvh flex flex-col;
+    background-color: var(--tk-bg-window);
+
+    .mobile-settings {
+      @apply flex-1 min-h-0 overflow-y-auto p-4 space-y-6;
+    }
+
+    .mobile-settings-row {
+      @apply flex items-center justify-between p-3 rounded-xl text-sm font-medium;
+      background-color: var(--tk-bg-header);
+      color: var(--tk-text-heading);
+    }
+
+    .mobile-settings-section {
+      h3 {
+        @apply text-xs font-medium uppercase tracking-wide mb-2 px-1;
+        color: var(--tk-text-muted);
+      }
+    }
+
+    .mobile-settings-swatches {
+      @apply flex items-center gap-3 flex-wrap;
+    }
+
+    .mobile-settings-swatch {
+      @apply flex-center size-10 rounded-full cursor-pointer relative overflow-hidden shadow-sm;
+    }
+
+    .mobile-settings-swatch-input {
+      @apply absolute inset-0 opacity-0 cursor-pointer border-none p-0 size-full;
+    }
+  }
+
   #window-controls {
     @apply flex gap-2 items-center;
 
@@ -440,6 +613,11 @@ body {
       .close-magnet:hover & {
         box-shadow: 0 0 6px 3px rgba(255, 97, 87, 0.65);
       }
+    }
+
+    .mobile-back {
+      @apply hidden max-sm:flex items-center gap-0.5 -ml-2 py-1 pl-1 pr-2 text-[15px] font-medium cursor-pointer;
+      color: var(--color-blue-ink);
     }
   }
 
@@ -547,6 +725,7 @@ body {
 
   #contact {
     @apply w-[360px] absolute top-40 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply max-sm:inset-0 max-sm:w-dvw max-sm:h-dvh max-sm:rounded-none max-sm:overflow-y-auto;
 
     .contact-hero {
       @apply flex flex-col items-center justify-center pt-7 pb-6 px-6 select-none;
@@ -716,6 +895,7 @@ body {
 
   #resume {
     @apply w-fit h-fit absolute top-16 left-1/2 -translate-x-1/2 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply max-sm:inset-0 max-sm:w-dvw max-sm:h-dvh max-sm:translate-x-0 max-sm:rounded-none max-sm:overflow-y-auto;
 
     #window-header {
       h2 {
@@ -774,6 +954,7 @@ body {
 
   #fileviewer {
     @apply w-xl absolute top-40 left-2/12 shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    @apply max-sm:inset-0 max-sm:w-dvw max-sm:h-dvh max-sm:rounded-none max-sm:overflow-y-auto;
     background-color: var(--tk-bg-window);
 
     .preview {
@@ -796,12 +977,14 @@ body {
 
   #gallery {
     @apply absolute top-16 left-[12%] rounded-xl overflow-hidden shadow-2xl;
+    @apply max-sm:inset-0 max-sm:rounded-none;
     width: 900px;
+    @apply max-sm:w-dvw max-sm:h-dvh;
 
     /* Album picker screen — themed, unlike the carousel's photo-viewer
        chrome below which intentionally stays dark regardless of theme. */
     .gallery-categories-panel {
-      @apply flex flex-col h-[520px];
+      @apply flex flex-col h-[520px] max-sm:h-full;
       background: linear-gradient(
         to bottom right,
         var(--tk-gallery-panel-from),
@@ -817,7 +1000,7 @@ body {
 
     /* Category cards */
     .gallery-cat-card {
-      @apply relative w-60 h-[300px] rounded-[18px] cursor-pointer overflow-hidden;
+      @apply relative w-60 h-[300px] max-sm:w-full max-sm:h-56 rounded-[18px] cursor-pointer overflow-hidden shrink-0;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
       transition:
         transform 0.28s ease,
@@ -992,6 +1175,7 @@ body {
   /* ── Surface transition (safe: only non-GSAP properties) ──────────── */
   nav,
   #dock .dock-container,
+  #mobile-home .mobile-dock,
   #window-header,
   #welcome,
   #safari,
@@ -1001,7 +1185,11 @@ body {
   #resume,
   #fileviewer,
   #finder .sidebar,
-  #finder .content {
+  #finder .content,
+  #files,
+  #settings,
+  .mobile-nav-bar,
+  .mobile-settings-row {
     transition:
       background-color 0.4s ease,
       border-color 0.4s ease,
@@ -1010,7 +1198,8 @@ body {
 
   /* ── Dark Mode overrides ───────────────────────────────────────────── */
   html.dark nav,
-  html.dark #dock .dock-container {
+  html.dark #dock .dock-container,
+  html.dark #mobile-home .mobile-dock {
     background-color: rgba(15, 20, 60, 0.45);
     box-shadow:
       0 4px 28px color-mix(in srgb, var(--accent) 28%, transparent),

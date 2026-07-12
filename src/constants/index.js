@@ -43,6 +43,13 @@ const dockApps = [
   },
 ];
 
+const skills = [
+  "Snowboarder",
+  "Full-Stack Developer",
+  "UI Craftsman",
+  "Based in Vancouver",
+];
+
 const techStack = [
   {
     category: "Frontend",
@@ -110,7 +117,7 @@ const contacts = [
   },
 ];
 
-export { navLinks, dockApps, techStack, contacts };
+export { navLinks, dockApps, skills, techStack, contacts };
 
 const WORK_LOCATION = {
   id: 1,
@@ -356,6 +363,8 @@ const WINDOW_CONFIG = {
   gallery: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   terminal: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   fileviewer: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  files: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  settings: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
 };
 
 const GALLERY_CONFIG = {
