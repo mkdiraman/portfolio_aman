@@ -41,7 +41,7 @@ const Resume = () => {
         <WindowControls target="resume" />
         <h2>Resume.pdf</h2>
         <a
-          href="/files/AmandeepSingh_Resume_.pdf"
+          href="/files/AmandeepSingh_Resume.pdf"
           download
           className="cursor-pointer"
           title="AmandeepSingh_Resume.pdf"
