@@ -54,7 +54,7 @@ const Resume = () => {
         className="overflow-y-auto max-h-[75vh] max-sm:max-h-full bg-neutral-100 p-4 flex flex-col items-center gap-4"
       >
         <Document
-          file="/files/AmandeepSingh_Resume_.pdf"
+          file="/files/AmandeepSingh_Resume.pdf"
           onLoadSuccess={onDocumentLoadSuccess}
           className="flex flex-col gap-4"
         >
